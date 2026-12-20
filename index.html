@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0e0f12">
 <title>Garage Log · storage updates demo</title>
+<meta name="claude:search" content="A phone-sized demo app for a collector-car storage shop. Staff see which stored cars are due for battery checks, start-ups and washes, log a check-in with a photo, and preview the text update sent to the owner. Owner pickup requests become tasks with a deadline. Dark, iPhone-style interface with an iMessage-like preview.">
 <style>
   :root{
     --bg:#0e0f12; --card:#17191e; --card2:#1f2229; --line:#2a2e37; --txt:#eef0f3; --dim:#9aa1ad;
@@ -13,7 +14,7 @@
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;background:#050506;color:var(--txt);font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,sans-serif}
   .app{max-width:440px;min-height:100vh;margin:0 auto;background:var(--bg);position:relative;padding-bottom:88px}
-  header{padding:20px 20px 8px;position:sticky;top:0;background:linear-gradient(var(--bg) 85%,transparent);z-index:5}
+  header{padding:calc(20px + env(safe-area-inset-top)) 20px 8px;position:sticky;top:0;background:linear-gradient(var(--bg) 85%,transparent);z-index:5}
   .brand{display:flex;align-items:center;gap:10px;color:var(--gold);font-weight:700;letter-spacing:.14em;font-size:12px;text-transform:uppercase}
   .brand i{width:22px;height:22px;border:1.5px solid var(--gold);border-radius:6px;display:grid;place-items:center;font-style:normal;font-size:12px}
   h1{font-size:28px;margin:10px 0 2px;letter-spacing:-.02em}
