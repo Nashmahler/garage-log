@@ -31,7 +31,7 @@ MAX_PERPLEXITY_CALLS = 12
 MAX_GROK_CALLS = 20
 
 PERPLEXITY_URL = os.environ.get("PERPLEXITY_URL", "https://api.perplexity.ai/v1/agent")
-GROK_URL = os.environ.get("GROK_BASE_URL", "https://api.grok.com/v1").rstrip("/") + "/responses"
+GROK_URL = os.environ.get("GROK_BASE_URL", "https://api.x.ai/v1").rstrip("/") + "/responses"
 GROK_MODEL = os.environ.get("GROK_MODEL", "grok-4.7")
 
 
