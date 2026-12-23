@@ -1,0 +1,201 @@
+{
+ "_note": "Sample check-in log for the last 30 days.",
+ "checkins": [
+  {
+   "car_id": 1,
+   "task": "wash",
+   "days_ago": 12,
+   "photo": true
+  },
+  {
+   "car_id": 1,
+   "task": "battery",
+   "days_ago": 15,
+   "photo": false,
+   "volts": 12.6
+  },
+  {
+   "car_id": 1,
+   "task": "battery",
+   "days_ago": 29,
+   "photo": false,
+   "volts": 12.5
+  },
+  {
+   "car_id": 2,
+   "task": "battery",
+   "days_ago": 6,
+   "photo": false,
+   "volts": 12.7
+  },
+  {
+   "car_id": 2,
+   "task": "start",
+   "days_ago": 14,
+   "photo": true,
+   "minutes": 20
+  },
+  {
+   "car_id": 2,
+   "task": "battery",
+   "days_ago": 20,
+   "photo": false,
+   "volts": 12.5
+  },
+  {
+   "car_id": 2,
+   "task": "wash",
+   "days_ago": 30,
+   "photo": true
+  },
+  {
+   "car_id": 3,
+   "task": "wash",
+   "days_ago": 5,
+   "photo": true
+  },
+  {
+   "car_id": 3,
+   "task": "start",
+   "days_ago": 9,
+   "photo": true,
+   "minutes": 20
+  },
+  {
+   "car_id": 3,
+   "task": "battery",
+   "days_ago": 13,
+   "photo": false,
+   "volts": 12.5
+  },
+  {
+   "car_id": 3,
+   "task": "battery",
+   "days_ago": 27,
+   "photo": false,
+   "volts": 12.7
+  },
+  {
+   "car_id": 4,
+   "task": "battery",
+   "days_ago": 3,
+   "photo": false,
+   "volts": 12.6
+  },
+  {
+   "car_id": 4,
+   "task": "battery",
+   "days_ago": 17,
+   "photo": false,
+   "volts": 12.5
+  },
+  {
+   "car_id": 4,
+   "task": "wash",
+   "days_ago": 18,
+   "photo": true
+  },
+  {
+   "car_id": 5,
+   "task": "battery",
+   "days_ago": 2,
+   "photo": false,
+   "volts": 12.6
+  },
+  {
+   "car_id": 5,
+   "task": "wash",
+   "days_ago": 3,
+   "photo": true
+  },
+  {
+   "car_id": 5,
+   "task": "start",
+   "days_ago": 4,
+   "photo": true,
+   "minutes": 10
+  },
+  {
+   "car_id": 5,
+   "task": "battery",
+   "days_ago": 16,
+   "photo": false,
+   "volts": 12.6
+  },
+  {
+   "car_id": 5,
+   "task": "battery",
+   "days_ago": 30,
+   "photo": false,
+   "volts": 12.7
+  },
+  {
+   "car_id": 6,
+   "task": "battery",
+   "days_ago": 20,
+   "photo": false,
+   "volts": 12.7
+  },
+  {
+   "car_id": 6,
+   "task": "start",
+   "days_ago": 22,
+   "photo": true,
+   "minutes": 10
+  },
+  {
+   "car_id": 7,
+   "task": "battery",
+   "days_ago": 8,
+   "photo": false,
+   "volts": 12.8
+  },
+  {
+   "car_id": 7,
+   "task": "wash",
+   "days_ago": 9,
+   "photo": true
+  },
+  {
+   "car_id": 7,
+   "task": "start",
+   "days_ago": 16,
+   "photo": true,
+   "minutes": 20
+  },
+  {
+   "car_id": 7,
+   "task": "battery",
+   "days_ago": 22,
+   "photo": false,
+   "volts": 12.7
+  },
+  {
+   "car_id": 8,
+   "task": "wash",
+   "days_ago": 2,
+   "photo": true
+  },
+  {
+   "car_id": 8,
+   "task": "battery",
+   "days_ago": 14,
+   "photo": false,
+   "volts": 12.8
+  },
+  {
+   "car_id": 8,
+   "task": "battery",
+   "days_ago": 28,
+   "photo": false,
+   "volts": 12.7
+  },
+  {
+   "car_id": 8,
+   "task": "start",
+   "days_ago": 30,
+   "photo": true,
+   "minutes": 15
+  }
+ ]
+}

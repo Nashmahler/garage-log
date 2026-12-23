@@ -1,0 +1,29 @@
+{
+ "_note": "Sample owner texts. txt_3 is not a request; txt_4 names a car Elena doesn't store with us.",
+ "texts": [
+  {
+   "id": "txt_1",
+   "owner": "Nina L.",
+   "received_days_ago": 0,
+   "text": "Hi! Could you have the Bronco ready Saturday around 10? Taking it up to Estes Park."
+  },
+  {
+   "id": "txt_2",
+   "owner": "Marcus T.",
+   "received_days_ago": 0,
+   "text": "Can someone get the GT out front tomorrow at 4:30pm? Want to take it for a drive before the snow."
+  },
+  {
+   "id": "txt_3",
+   "owner": "Tom W.",
+   "received_days_ago": 0,
+   "text": "Thanks for the update! Looks great."
+  },
+  {
+   "id": "txt_4",
+   "owner": "Elena M.",
+   "received_days_ago": 0,
+   "text": "Please have the Porsche ready Friday morning."
+  }
+ ]
+}

@@ -36,7 +36,7 @@
   .chip.over{color:var(--red);border-color:rgba(255,107,107,.45);background:rgba(255,107,107,.08)}
   .chip.today{color:var(--amber);border-color:rgba(255,184,77,.45);background:rgba(255,184,77,.08)}
   .chip.ok{color:var(--green);border-color:rgba(76,209,139,.4);background:rgba(76,209,139,.07)}
-  .chip.req{color:var(--gold);border-color:rgba(216,178,110,.5);background:rgba(216,178,110,.08)}
+  .chip.pick{color:var(--gold);border-color:rgba(216,178,110,.5);background:rgba(216,178,110,.08)}
   nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:440px;background:rgba(14,15,18,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;padding:8px 8px calc(8px + env(safe-area-inset-bottom));z-index:10}
   nav button{flex:1;background:none;border:0;color:var(--dim);font-family:inherit;font-weight:600;font-size:13px;line-height:1.2;padding:10px 0;border-radius:12px;position:relative}
   nav button.on{color:var(--txt);background:var(--card)}
@@ -117,24 +117,11 @@ const RULES = {
 };
 const PAPERWORK_WARN = 30; // warn this many days before registration or insurance expires
 
-const cars = [
-  { id: 1, year: 2022, model: "Porsche 911 GT3", color: "Shark Blue", hex: "#2f7fb8", owner: "James R.", bay: "A3",
-    last: { battery: ago(15), start: ago(31), wash: ago(12) }, reg: ahead(140), ins: ahead(200) },
-  { id: 2, year: 1967, model: "Ferrari 275 GTB/4", color: "Rosso Corsa", hex: "#b0201e", owner: "Elena M.", bay: "B1",
-    last: { battery: ago(6), start: ago(14), wash: ago(30) }, reg: ahead(90), ins: ahead(21) },
-  { id: 3, year: 2015, model: "Porsche 918 Spyder", color: "Liquid Metal Silver", hex: "#9aa3ad", owner: "David K.", bay: "A1",
-    last: { battery: ago(13), start: ago(9), wash: ago(5) }, reg: ahead(300), ins: ahead(250) },
-  { id: 4, year: 2006, model: "Ford GT", color: "Heritage Blue", hex: "#5b8fd1", owner: "Marcus T.", bay: "C2",
-    last: { battery: ago(3), start: ago(40), wash: ago(18) }, reg: ahead(12), ins: ahead(180) },
-  { id: 5, year: 2024, model: "Mercedes-AMG G 63", color: "Obsidian Black", hex: "#2b2d31", owner: "Priya S.", bay: "D4",
-    last: { battery: ago(2), start: ago(4), wash: ago(3) }, reg: ahead(320), ins: ahead(330) },
-  { id: 6, year: 1995, model: "BMW M3", color: "Dakar Yellow", hex: "#e6c229", owner: "Tom W.", bay: "C5",
-    last: { battery: ago(20), start: ago(22), wash: ago(31) }, reg: ahead(60), ins: ahead(75) },
-  { id: 7, year: 2021, model: "Ferrari 812 Superfast", color: "Grigio Silverstone", hex: "#6c727a", owner: "Alex P.", bay: "B3",
-    last: { battery: ago(8), start: ago(16), wash: ago(9) }, reg: ahead(210), ins: ahead(190) },
-  { id: 8, year: 1966, model: "Ford Bronco", color: "Sage Green", hex: "#7f9b7a", owner: "Nina L.", bay: "D1",
-    last: { battery: ago(14), start: ago(30), wash: ago(2) }, reg: ahead(400), ins: ahead(28) },
-];
+// Cars come from data/cars.json ("days ago" and "days until" so the demo always looks current).
+let cars = [];
+const fromJson = c => ({ ...c, last: Object.fromEntries(Object.entries(c.last).map(([k, d]) => [k, ago(d)])),
+                         reg: ahead(c.reg), ins: ahead(c.ins) });
+let reports = {}, marketRan = false, aiTasks = [], generatedAt = null;
 
 const requests = [
   { id: 1, carId: 1, from: "James R.", text: "Hey, can you have the GT3 ready Friday at 9am? Heading up to the mountains.",
@@ -180,7 +167,7 @@ function carCard(c, items) {
   const req = openRequests().find(r => r.carId === c.id);
   const chips = (items.length ? items.map(i => `<span class="chip ${i.kind}">${i.text}</span>`).join("")
                               : `<span class="chip ok">All care up to date</span>`)
-              + (req ? `<span class="chip req">Owner pickup ${req.due.toLocaleDateString("en-US",{weekday:"short"})}</span>` : "");
+              + (req ? `<span class="chip pick">Owner pickup ${req.due.toLocaleDateString("en-US",{weekday:"short"})}</span>` : "");
   return `<button class="car" data-car="${c.id}">${swatch(c)}<div>
     <h3>${name(c)}</h3><p>${c.color} · Bay ${c.bay} · ${c.owner}</p><div class="chips">${chips}</div></div></button>`;
 }
@@ -207,6 +194,28 @@ function renderCars() {
   view.innerHTML = cars.map(c => carCard(c, dueItems(c))).join("");
 }
 
+function aiSection() {
+  if (!aiTasks.length) return `<div class="section">Owner texts read by Grok</div>
+    <p class="muted">Not run yet. The monthly job reads new owner texts with Grok once the API key is set.</p>`;
+  const rows = aiTasks.filter(t => t.status !== "not_a_request" && !t.done).map(t => {
+    const c = cars.find(x => x.id === t.car_id);
+    const when = t.due ? new Date(t.due) : null;
+    return `<div class="req">
+      <div class="muted">${esc(t.owner)} texted</div>
+      <div class="bubble in" style="max-width:100%">${esc(t.text)}</div>
+      ${t.status === "proposed"
+        ? `<h3 style="margin-top:12px">${c ? name(c) : "Car"} · ${when.toLocaleDateString("en-US",{weekday:"long",month:"short",day:"numeric"})} ${when.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})}</h3>
+           <p class="muted">Grok's reading, checked in code: their car, a real time, in the future.</p>
+           <button class="btn gold" data-confirm="${esc(t.text_id)}">Confirm task</button>`
+        : `<p class="muted" style="margin-top:10px"><span class="chip today">Needs a person</span> ${esc(t.reason || "")}</p>`}
+    </div>`;
+  }).join("");
+  const skipped = aiTasks.filter(t => t.status === "not_a_request").length;
+  return `<div class="section">Owner texts read by Grok</div>${rows || `<p class="muted">Nothing new to confirm.</p>`}
+    ${skipped ? `<p class="muted">${skipped} text${skipped > 1 ? "s weren't" : " wasn't a"} pickup request${skipped > 1 ? "s" : ""} and were left alone.</p>` : ""}
+    <div class="section">Pickups</div>`;
+}
+
 function renderRequests() {
   setHeader("Owner requests", "Texts from owners become tasks with a deadline");
   const list = requests.map(r => {
@@ -223,7 +232,7 @@ function renderRequests() {
       ${r.told ? `<p class="muted" style="margin-top:10px">✓ Texted ${r.from.split(" ")[0]}: "Your ${c.model} is ready and waiting up front."</p>` : ""}
     </div>`;
   }).join("");
-  view.innerHTML = list + `<button class="btn ghost" id="newreq">Simulate a new owner text</button>`;
+  view.innerHTML = aiSection() + list + `<button class="btn ghost" id="newreq">Simulate a new owner text</button>`;
 }
 
 // ---------- check-in and the owner text ----------
@@ -247,7 +256,8 @@ function renderCheckin(c) {
     </div>
     <label class="photo" id="photobox">📷 Add a photo of the car<input type="file" accept="image/*" capture="environment" id="photo"></label>
     <textarea id="note" placeholder="Note for the owner (optional)"></textarea>
-    <button class="btn gold" id="preview">Preview text to ${first(c)}</button>`;
+    <button class="btn gold" id="preview">Preview text to ${first(c)}</button>
+    <button class="btn ghost" data-report="${c.id}">Monthly report + market watch</button>`;
   $("#photo").addEventListener("change", e => {
     const f = e.target.files[0]; if (!f) return;
     photoUrl = URL.createObjectURL(f);
@@ -293,6 +303,25 @@ function renderText(c) {
   };
 }
 
+function renderReport(c) {
+  const r = reports[c.id];
+  setHeader("Monthly report", `What ${c.owner} gets on the 1st`);
+  const sales = (r && r.sales) || [];
+  view.innerHTML = `
+    <button class="back" data-car="${c.id}">‹ Back</button>
+    <div class="phone">
+      <div class="to">To<b>${esc(c.owner)} · owner</b></div>
+      <div class="bubble out">${r ? esc(r.text) : "Report not generated yet."}</div>
+      <div class="meta">${generatedAt ? "Generated " + new Date(generatedAt).toLocaleDateString("en-US",{month:"short",day:"numeric"}) : ""}</div>
+    </div>
+    <div class="section">Market watch sources</div>
+    ${sales.length ? sales.map(s => `<a class="car" href="${esc(s.url)}" target="_blank" rel="noopener" style="text-decoration:none">
+        <div><h3>$${s.price_usd.toLocaleString()} · ${esc(s.venue)}</h3><p>${esc(s.date)} · ${esc(s.source)}</p></div></a>`).join("")
+      : `<p class="muted">${marketRan ? "No sales passed the checks this month, so the report says so instead of guessing." : "Market watch hasn't run yet. Once it does, every price here links to the sale it came from."}</p>`}
+    <p class="rules"><b>How market watch works:</b> Perplexity searches recent public sales of this model. A sale only makes the report if its link was one of the sources the search returned, it has a real price, and it sold in the last 45 days. Care lines are counted from the check-in log in code.</p>`;
+}
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
 const escapeHtml = s => s.replace(/[&<>]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[ch]);
 function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("on"), 1800); }
 
@@ -306,12 +335,19 @@ function go(next) {
 }
 
 document.addEventListener("click", e => {
-  const t = e.target.closest("[data-tab],[data-car],[data-back],[data-tell],#newreq");
+  const t = e.target.closest("[data-tab],[data-car],[data-back],[data-tell],[data-report],[data-confirm],#newreq");
   if (!t) return;
   if (t.dataset.tab) return go(t.dataset.tab);
   if (t.dataset.back !== undefined) return go(tab);
   if (t.dataset.car) { window.scrollTo(0, 0); return renderCheckin(cars.find(c => c.id === +t.dataset.car)); }
   if (t.dataset.tell) { requests.find(r => r.id === +t.dataset.tell).told = true; toast("Owner texted"); return renderRequests(); }
+  if (t.dataset.report) { window.scrollTo(0, 0); return renderReport(cars.find(c => c.id === +t.dataset.report)); }
+  if (t.dataset.confirm) {
+    const a = aiTasks.find(x => x.text_id === t.dataset.confirm); a.done = true;
+    requests.push({ id: requests.length + 1, carId: a.car_id, from: a.owner, text: a.text, due: new Date(a.due),
+      steps: ["Charge battery to full", "Set tire pressure to spec", "Wash and wipe down", "Pull to the front 30 min before"], done: [] });
+    toast("Task confirmed"); return go("requests");
+  }
   if (t.id === "newreq") {
     const pool = cars.filter(c => !requests.some(r => r.carId === c.id));
     if (!pool.length) return toast("Every car already has a pickup");
@@ -329,7 +365,21 @@ document.addEventListener("change", e => {
   go("requests");
 });
 
-go("today");
+async function boot() {
+  const get = async f => { const r = await fetch(f, { cache: "no-store" }); if (!r.ok) throw new Error(f); return r.json(); };
+  try {
+    cars = (await get("data/cars.json")).cars.map(fromJson);
+  } catch (e) {
+    view.innerHTML = `<p class="muted">Couldn't load the sample cars (data/cars.json).</p>`; return;
+  }
+  try {
+    const rep = await get("data/generated/reports.json");
+    reports = Object.fromEntries(rep.reports.map(r => [r.car_id, r])); marketRan = rep.market_ran; generatedAt = rep.generated;
+    aiTasks = (await get("data/generated/tasks.json")).tasks || [];
+  } catch (e) { /* the monthly job hasn't produced files yet: the app still works */ }
+  go("today");
+}
+boot();
 </script>
 </body>
 </html>

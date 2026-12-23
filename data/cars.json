@@ -1,0 +1,133 @@
+{
+ "_note": "Sample data. Owners are fictional. 'last' = days since each care task; reg/ins = days until expiry.",
+ "cars": [
+  {
+   "id": 1,
+   "year": 2022,
+   "model": "Porsche 911 GT3",
+   "color": "Shark Blue",
+   "hex": "#2f7fb8",
+   "owner": "James R.",
+   "bay": "A3",
+   "last": {
+    "battery": 15,
+    "start": 31,
+    "wash": 12
+   },
+   "reg": 140,
+   "ins": 200
+  },
+  {
+   "id": 2,
+   "year": 1967,
+   "model": "Ferrari 275 GTB/4",
+   "color": "Rosso Corsa",
+   "hex": "#b0201e",
+   "owner": "Elena M.",
+   "bay": "B1",
+   "last": {
+    "battery": 6,
+    "start": 14,
+    "wash": 30
+   },
+   "reg": 90,
+   "ins": 21
+  },
+  {
+   "id": 3,
+   "year": 2015,
+   "model": "Porsche 918 Spyder",
+   "color": "Liquid Metal Silver",
+   "hex": "#9aa3ad",
+   "owner": "David K.",
+   "bay": "A1",
+   "last": {
+    "battery": 13,
+    "start": 9,
+    "wash": 5
+   },
+   "reg": 300,
+   "ins": 250
+  },
+  {
+   "id": 4,
+   "year": 2006,
+   "model": "Ford GT",
+   "color": "Heritage Blue",
+   "hex": "#5b8fd1",
+   "owner": "Marcus T.",
+   "bay": "C2",
+   "last": {
+    "battery": 3,
+    "start": 40,
+    "wash": 18
+   },
+   "reg": 12,
+   "ins": 180
+  },
+  {
+   "id": 5,
+   "year": 2024,
+   "model": "Mercedes-AMG G 63",
+   "color": "Obsidian Black",
+   "hex": "#2b2d31",
+   "owner": "Priya S.",
+   "bay": "D4",
+   "last": {
+    "battery": 2,
+    "start": 4,
+    "wash": 3
+   },
+   "reg": 320,
+   "ins": 330
+  },
+  {
+   "id": 6,
+   "year": 1995,
+   "model": "BMW M3",
+   "color": "Dakar Yellow",
+   "hex": "#e6c229",
+   "owner": "Tom W.",
+   "bay": "C5",
+   "last": {
+    "battery": 20,
+    "start": 22,
+    "wash": 31
+   },
+   "reg": 60,
+   "ins": 75
+  },
+  {
+   "id": 7,
+   "year": 2021,
+   "model": "Ferrari 812 Superfast",
+   "color": "Grigio Silverstone",
+   "hex": "#6c727a",
+   "owner": "Alex P.",
+   "bay": "B3",
+   "last": {
+    "battery": 8,
+    "start": 16,
+    "wash": 9
+   },
+   "reg": 210,
+   "ins": 190
+  },
+  {
+   "id": 8,
+   "year": 1966,
+   "model": "Ford Bronco",
+   "color": "Sage Green",
+   "hex": "#7f9b7a",
+   "owner": "Nina L.",
+   "bay": "D1",
+   "last": {
+    "battery": 14,
+    "start": 30,
+    "wash": 2
+   },
+   "reg": 400,
+   "ins": 28
+  }
+ ]
+}
