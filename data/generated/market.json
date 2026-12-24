@@ -1,61 +1,80 @@
 {
- "generated": "2026-12-24T14:44",
+ "generated": "2026-12-24T14:51",
  "models": {
   "1966 Ford Bronco": {
    "sales": [],
    "dropped": [
-    "HTTPError: 403 Client Error: Forbidden for url: https://api.perplexity.ai/v1/agent"
+    "ReadTimeout: HTTPSConnectionPool(host='api.x.ai', port=443): Read timed out. (read timeout=60)"
    ],
-   "checked": "2026-12-24"
+   "checked": "2026-12-24",
+   "failed": true
   },
   "1967 Ferrari 275 GTB/4": {
    "sales": [],
    "dropped": [
-    "HTTPError: 403 Client Error: Forbidden for url: https://api.perplexity.ai/v1/agent"
+    "ReadTimeout: HTTPSConnectionPool(host='api.x.ai', port=443): Read timed out. (read timeout=60)"
    ],
-   "checked": "2026-12-24"
+   "checked": "2026-12-24",
+   "failed": true
   },
   "1995 BMW M3": {
    "sales": [],
    "dropped": [
-    "HTTPError: 403 Client Error: Forbidden for url: https://api.perplexity.ai/v1/agent"
+    "ReadTimeout: HTTPSConnectionPool(host='api.x.ai', port=443): Read timed out. (read timeout=60)"
    ],
-   "checked": "2026-12-24"
+   "checked": "2026-12-24",
+   "failed": true
   },
   "2006 Ford GT": {
    "sales": [],
    "dropped": [
-    "HTTPError: 403 Client Error: Forbidden for url: https://api.perplexity.ai/v1/agent"
+    "ReadTimeout: HTTPSConnectionPool(host='api.x.ai', port=443): Read timed out. (read timeout=60)"
    ],
-   "checked": "2026-12-24"
+   "checked": "2026-12-24",
+   "failed": true
   },
   "2015 Porsche 918 Spyder": {
    "sales": [],
    "dropped": [
-    "HTTPError: 403 Client Error: Forbidden for url: https://api.perplexity.ai/v1/agent"
+    "no sale date in the last 45 days (2025-09-23)",
+    "no sale date in the last 45 days (None)",
+    "no sale date in the last 45 days (None)",
+    "no sale date in the last 45 days (2025-06-27)",
+    "no sale date in the last 45 days (2026-01-05)",
+    "no sale date in the last 45 days (2017-07-19)",
+    "no sale date in the last 45 days (2019-01-29)",
+    "no sale date in the last 45 days (2021-03-15)",
+    "no sale date in the last 45 days (2022-08-30)",
+    "no sale date in the last 45 days (2021-12-30)"
    ],
-   "checked": "2026-12-24"
+   "checked": "2026-12-24",
+   "failed": false
   },
   "2021 Ferrari 812 Superfast": {
    "sales": [],
-   "dropped": [
-    "HTTPError: 403 Client Error: Forbidden for url: https://api.perplexity.ai/v1/agent"
-   ],
-   "checked": "2026-12-24"
+   "dropped": [],
+   "checked": "2026-12-24",
+   "failed": false
   },
   "2022 Porsche 911 GT3": {
    "sales": [],
    "dropped": [
-    "HTTPError: 403 Client Error: Forbidden for url: https://api.perplexity.ai/v1/agent"
+    "ReadTimeout: HTTPSConnectionPool(host='api.x.ai', port=443): Read timed out. (read timeout=60)"
    ],
-   "checked": "2026-12-24"
+   "checked": "2026-12-24",
+   "failed": true
   },
   "2024 Mercedes-AMG G 63": {
    "sales": [],
    "dropped": [
-    "HTTPError: 403 Client Error: Forbidden for url: https://api.perplexity.ai/v1/agent"
+    "no sale date in the last 45 days (2024-03-08)",
+    "no sale date in the last 45 days (2026-06-17)",
+    "no sale date in the last 45 days (2025-10-28)",
+    "no sale date in the last 45 days (2025-09-04)",
+    "no sale date in the last 45 days (2026-05-20)"
    ],
-   "checked": "2026-12-24"
+   "checked": "2026-12-24",
+   "failed": false
   }
  }
 }

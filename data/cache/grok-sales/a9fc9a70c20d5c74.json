@@ -1,0 +1,131 @@
+{
+ "created_at": 1798124110,
+ "completed_at": 1798124161,
+ "id": "1e5b041b-b1f4-9b95-a38d-585604f88d5a",
+ "max_output_tokens": null,
+ "model": "grok-4.7",
+ "object": "response",
+ "output": [
+  {
+   "id": "rs_1e5b041b-b1f4-9b95-a38d-585604f88d5a",
+   "summary": [
+    {
+     "text": "I am extracting completed 2015 Porsche 918 Spyder sales with stated prices from the search results.\n\nResult 1 shows a completed sale of a 2015 Porsche 918 Spyder for USD $2,301,000 on October 8, 2025 at BaT Auctions. I am selecting the exact price wording from the text.\n\nResult 2 shows a completed 2015 Porsche 918 Spyder sale for USD $1,540,000 at Amelia Island Auctions in 2018. The exact date is not provided, so the sale date will be null.\n\nResult 2's exact price wording is \"SOLD $1,540,000\". Result 3 is a 2015 Porsche 918 Spyder Weissach package sold for USD $3,525,000 at Amelia Island Auctions in 2024.\n\nResult 4 is a 2015 Porsche 918 Spyder sold for USD $2,700,000 at Monterey in 2025. The exact sale date is not provided.\n\nResult 5 is a 2015 Porsche 918 Spyder Weissach package sold for USD $3,205,000 on January 19, 2026 at Bring a Trailer.\n\nResult 6 is a 2015 Porsche 918 Spyder sold for USD $1,842,500 at Monterey in 2017.\n\nResult 6's exact price wording is \"$1,842,500 USD | Sold\". Result 7 is a 2015 Porsche 918 Spyder sold for USD $1,187,500 at Amelia Island Auctions in 2019. The sale date is null. Its exact wording is \"$1,187,500 USD | Sold\".\n\nResult 8 is a 2015 Porsche 918 Spyder sold for USD $1,182,000 at Amelia Island Auctions in 2021. The sale date is null.\n\nResult 9 is a 2015 Porsche 918 Spyder sold for USD $1,630,000 on October 12, 2022 at Bring a Trailer.\n\nResult 10 is a 2015 Porsche 918 Spyder sold for USD $1,551,000 on January 25, 2022 at Bring a Trailer. The exact wording is \"sold for $1,551,000\".\n\nThe sale dates for results 4, 6, 7, and 8 are null. The listed dates are search metadata or auction calendar dates rather than the actual sale day.\n\nI am finalizing the venue names and confirming all ten results are completed sales. The text lists \"BaT Auctions\" and \"Bring a Trailer\" as the auction platforms.\n\nThe January 19, 2026 sale is in the past relative to today and qualifies as a completed sale. The Weissach package is an option rather than a separate model variant, so results 3 and 5 remain included.",
+     "type": "summary_text"
+    }
+   ],
+   "type": "reasoning",
+   "status": "completed",
+   "encrypted_content": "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"
+  },
+  {
+   "content": [
+    {
+     "type": "output_text",
+     "text": "{\"sales\":[{\"result\":1,\"price_usd\":2301000,\"date\":\"2025-10-08\",\"venue\":\"Bring a Trailer\",\"quote\":\"sold for $2,301,000\"},{\"result\":2,\"price_usd\":1540000,\"date\":null,\"venue\":\"Gooding Christie's Amelia Island Auctions\",\"quote\":\"SOLD $1,540,000\"},{\"result\":3,\"price_usd\":3525000,\"date\":null,\"venue\":\"Gooding Christie's Amelia Island Auctions\",\"quote\":\"SOLD $3,525,000\"},{\"result\":4,\"price_usd\":2700000,\"date\":null,\"venue\":\"RM Sotheby's Monterey\",\"quote\":\"$2,700,000 USD | Sold\"},{\"result\":5,\"price_usd\":3205000,\"date\":\"2026-01-19\",\"venue\":\"Bring a Trailer\",\"quote\":\"sold for $3,205,000\"},{\"result\":6,\"price_usd\":1842500,\"date\":null,\"venue\":\"RM Sotheby's Monterey\",\"quote\":\"$1,842,500 USD | Sold\"},{\"result\":7,\"price_usd\":1187500,\"date\":null,\"venue\":\"RM Sotheby's Amelia Island\",\"quote\":\"$1,187,500 USD | Sold\"},{\"result\":8,\"price_usd\":1182000,\"date\":null,\"venue\":\"RM Sotheby's Amelia Island\",\"quote\":\"$1,182,000 USD | Sold\"},{\"result\":9,\"price_usd\":1630000,\"date\":\"2022-10-12\",\"venue\":\"Bring a Trailer\",\"quote\":\"sold for $1,630,000\"},{\"result\":10,\"price_usd\":1551000,\"date\":\"2022-01-25\",\"venue\":\"Bring a Trailer\",\"quote\":\"sold for $1,551,000\"}]}",
+     "logprobs": [],
+     "annotations": []
+    }
+   ],
+   "id": "msg_1e5b041b-b1f4-9b95-a38d-585604f88d5a",
+   "role": "assistant",
+   "type": "message",
+   "status": "completed"
+  }
+ ],
+ "parallel_tool_calls": true,
+ "previous_response_id": null,
+ "reasoning": {
+  "effort": "high",
+  "summary": "detailed"
+ },
+ "temperature": 0.7,
+ "text": {
+  "format": {
+   "type": "json_schema",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "sales": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "result": {
+         "type": "integer",
+         "description": "number of the search result the sale came from"
+        },
+        "price_usd": {
+         "type": "integer"
+        },
+        "date": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "description": "YYYY-MM-DD sale date if the text gives one"
+        },
+        "venue": {
+         "type": "string"
+        },
+        "quote": {
+         "type": "string",
+         "description": "the exact words from that result that state the price"
+        }
+       },
+       "required": [
+        "result",
+        "price_usd",
+        "date",
+        "venue",
+        "quote"
+       ]
+      }
+     }
+    },
+    "required": [
+     "sales"
+    ]
+   }
+  }
+ },
+ "tool_choice": "auto",
+ "tools": [],
+ "top_p": 0.95,
+ "usage": {
+  "input_tokens": 4412,
+  "input_tokens_details": {
+   "cached_tokens": 1152
+  },
+  "output_tokens": 3996,
+  "output_tokens_details": {
+   "reasoning_tokens": 3589
+  },
+  "total_tokens": 8408,
+  "num_sources_used": 0,
+  "num_server_side_tools_used": 0,
+  "cost_in_usd_ticks": 310720000,
+  "context_details": {
+   "input_tokens": 4412,
+   "output_tokens": 4003
+  }
+ },
+ "user": null,
+ "incomplete_details": null,
+ "status": "completed",
+ "store": true,
+ "metadata": {
+  "system_fingerprint": "fp_f434a5e7933eba9f"
+ },
+ "background": false,
+ "service_tier": "default",
+ "truncation": "disabled",
+ "top_logprobs": 0,
+ "presence_penalty": 0.0,
+ "frequency_penalty": 0.0,
+ "prompt_cache_key": null,
+ "max_tool_calls": null,
+ "safety_identifier": null,
+ "error": null,
+ "instructions": null
+}

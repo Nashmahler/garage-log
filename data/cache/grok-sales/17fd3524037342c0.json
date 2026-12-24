@@ -1,0 +1,131 @@
+{
+ "created_at": 1798124162,
+ "completed_at": 1798124171,
+ "id": "3105cd8d-4e11-945a-9865-f19496e407ba",
+ "max_output_tokens": null,
+ "model": "grok-4.7",
+ "object": "response",
+ "output": [
+  {
+   "id": "rs_3105cd8d-4e11-945a-9865-f19496e407ba",
+   "summary": [
+    {
+     "text": "I need to list every completed sale of a 2021 Ferrari 812 Superfast with a stated sold price.\n\nThe search results only show 2021 Ferrari 812 GTS listings, not the Superfast coupe. No completed sale of the exact 2021 Ferrari 812 Superfast with a stated sold price was found.",
+     "type": "summary_text"
+    }
+   ],
+   "type": "reasoning",
+   "status": "completed",
+   "encrypted_content": "pCzmYoMVVpJuBvUblV8CJKOLuDxPzJVJe6D81hjUGtxpg+KtcJ4Mv1sa3nT+PRVvYtyMZ3L37VN9/Q47OcbaGXuGPwQzwXJreoAdSNDTcsQWD+mhzYWNcsVQZj6JGKODjRFUKkpEpeeHtZPCIjbJmgFenKRFRSZloRBUq7pZ6QjOIAbQbD+1P2vxoKzZUC2ClQVk+3hjpZou1i++EUqIQ6f5xOwemS8ybTR6ni+BTEde3wGI802cEdVgg4kpiZJqHsxAP2V/Sm8BthmkN3LtY+xZBwAfIRKauB7HoB45fNuCkgEIKhKAZp1ZBF055WbektIkTzjBSioZILKA+0Gy6nUJ+1nXJFGj9N96gxe+4F2zxgzteB7YET2EB2WHW+iTaa5ZY82HXczBRz2SoWOSrS++FIivS9s18jPGKClvrrFDuVlHsJb184XwpNkbqM+iwlGkPzU8QPR0SggW8Pr+ayDF8KetxQWlnmdzwz4vny0IdHgbUsMR9c74cnfEkTANRZ3ISyaWywRPcgBI2hBBhpqu/t//Gnx9lhPBaHwvdlKAl7S6xcvCkORJ1t4dKDObyK2QKjp2PZtKo1jTdtHvWapCQ1rwM3HE4ICjaSbMdGgFWDXOe7I4w0DaAHEeMN44L1EGUWI0xli49KmrETcH2iwhwGcd7BsPXXcMfqmi9MK9bwx1iE/HPyXCTrfr6KBK1ytVJIPS1iZnjOlN23fBhnRIvBimOaNUnY5iS24stvNcMfbMWStKS243M6oiAHl1B0ZRjLegOPNKWRCOUOWBO+aXPabB7qlng0p4VeZkP1xMYMWrbTcwPIUQgZ/wAR68IH/74ciKwxgCLUVkHWhB7vqR3CVPlyiMx8IF08/AFvicacGkRHl0GUevSd3AzwOOfwKFKgJnp+7E5BpGlLZ5Bcza1N7pJUugLa92IlIzBgRod7aear1yhuwyEWifuwMszEyIFD8HAxwWQ2OlX1knpYsUuP/ddQ1EoAYzgHebtzJuB6GviptPHazi6DvAWvTsY1TvjAHKLlYiE3Ff5SgCu5N15+i/6YsaRGqVNRKJFob7/X5Vtu/SR7pfOmQfKT5E1iz1czWZyD3U5CYie9ltjabQptoynYrI9KR+ii/fEwIiybymlcJh/9T8jPc8QVAf6YP1s3dGLV08VWL07d3/SYhap2eKAgFdlMrcoZpjOssUs73COF1IthurS2raMtGmO2uariTlU5bsQQLsoGTFrKhbLphGZHaB9a1J5df9WsWZQtuvVIbg97NkOzA5i5lcYzGgCn/i+4TwwvVrHxisL2UO+F3ZOjYfoiqQ4xxR0DeMpUChKOVoibQEfPX3JuCNYGsYKsrw7jLp83ImVeMHXzge0z2YiOKiT7TC0KYowiMcGz24KSybgEF5W2T1w4gauJRF2olvwQ"
+  },
+  {
+   "content": [
+    {
+     "type": "output_text",
+     "text": "{\"sales\":[]}",
+     "logprobs": [],
+     "annotations": []
+    }
+   ],
+   "id": "msg_3105cd8d-4e11-945a-9865-f19496e407ba",
+   "role": "assistant",
+   "type": "message",
+   "status": "completed"
+  }
+ ],
+ "parallel_tool_calls": true,
+ "previous_response_id": null,
+ "reasoning": {
+  "effort": "high",
+  "summary": "detailed"
+ },
+ "temperature": 0.7,
+ "text": {
+  "format": {
+   "type": "json_schema",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "sales": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "result": {
+         "type": "integer",
+         "description": "number of the search result the sale came from"
+        },
+        "price_usd": {
+         "type": "integer"
+        },
+        "date": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "description": "YYYY-MM-DD sale date if the text gives one"
+        },
+        "venue": {
+         "type": "string"
+        },
+        "quote": {
+         "type": "string",
+         "description": "the exact words from that result that state the price"
+        }
+       },
+       "required": [
+        "result",
+        "price_usd",
+        "date",
+        "venue",
+        "quote"
+       ]
+      }
+     }
+    },
+    "required": [
+     "sales"
+    ]
+   }
+  }
+ },
+ "tool_choice": "auto",
+ "tools": [],
+ "top_p": 0.95,
+ "usage": {
+  "input_tokens": 4385,
+  "input_tokens_details": {
+   "cached_tokens": 1152
+  },
+  "output_tokens": 686,
+  "output_tokens_details": {
+   "reasoning_tokens": 682
+  },
+  "total_tokens": 5071,
+  "num_sources_used": 0,
+  "num_server_side_tools_used": 0,
+  "cost_in_usd_ticks": 111580000,
+  "context_details": {
+   "input_tokens": 4385,
+   "output_tokens": 693
+  }
+ },
+ "user": null,
+ "incomplete_details": null,
+ "status": "completed",
+ "store": true,
+ "metadata": {
+  "system_fingerprint": "fp_f434a5e7933eba9f"
+ },
+ "background": false,
+ "service_tier": "default",
+ "truncation": "disabled",
+ "top_logprobs": 0,
+ "presence_penalty": 0.0,
+ "frequency_penalty": 0.0,
+ "prompt_cache_key": null,
+ "max_tool_calls": null,
+ "safety_identifier": null,
+ "error": null,
+ "instructions": null
+}
