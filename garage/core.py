@@ -184,6 +184,27 @@ def price_in(quote, price):
     return any(f in q for f in forms)
 
 
+DATE_IN_TEXT = re.compile(r"\b(\d{1,2})/(\d{1,2})/(\d{2}|\d{4})\b")
+
+
+def date_in_quote(quote):
+    """A sale date written in the quote itself (e.g. 'on 12/22/2026' or '11/23/26'), if any."""
+    m = DATE_IN_TEXT.search(quote or "")
+    if not m:
+        return None
+    mo, d, y = (int(x) for x in m.groups())
+    try:
+        return date(y + 2000 if y < 100 else y, mo, d)
+    except ValueError:
+        return None
+
+
+def is_listing_page(url):
+    """A page about one car (not a search, results or index page)."""
+    u = urlparse(url or "")
+    return not u.query and not re.search(r"/(results|search|auctions/?$|listings/?$)", u.path.lower())
+
+
 def verify_sales(results, reading, today):
     """Keep only sales that pass every check against the search results. Returns (kept, dropped_reasons)."""
     kept, dropped = [], []
@@ -199,9 +220,9 @@ def verify_sales(results, reading, today):
             continue
         res = results[idx - 1]
         quote = str(s.get("quote") or "")
-        when = res.get("date") or s.get("date")
+        when = date_in_quote(quote) or res.get("date") or s.get("date")
         try:
-            sold = date.fromisoformat(str(when)[:10])
+            sold = when if isinstance(when, date) else date.fromisoformat(str(when)[:10])
         except ValueError:
             sold = None
         if not quote or squash(quote) not in squash(res.get("snippet")):
@@ -210,6 +231,8 @@ def verify_sales(results, reading, today):
             dropped.append(f"price {price:,} isn't in the quote: {quote[:80]}")
         elif not PRICE_MIN <= price <= PRICE_MAX:
             dropped.append(f"price out of range: {price}")
+        elif not is_listing_page(res.get("url")):
+            dropped.append(f"result [{idx}] is a results or search page, not one car's listing")
         elif sold is None or not window_start <= sold <= today:
             dropped.append(f"no sale date in the last {MARKET_WINDOW_DAYS} days ({when})")
         else:
@@ -217,7 +240,15 @@ def verify_sales(results, reading, today):
             kept.append({"date": sold.isoformat(), "venue": str(s.get("venue") or host(url))[:60],
                          "price_usd": price, "url": url, "source": host(url), "quote": quote[:200]})
     kept.sort(key=lambda s: s["date"], reverse=True)
-    return kept[:MAX_SALES_PER_CAR], dropped
+    unique, seen = [], set()
+    for k in kept:  # the same sale often shows up on two pages
+        key = (k["price_usd"], k["source"])
+        if key in seen:
+            dropped.append(f"duplicate of a sale already listed: ${k['price_usd']:,} on {k['source']}")
+            continue
+        seen.add(key)
+        unique.append(k)
+    return unique[:MAX_SALES_PER_CAR], dropped
 
 
 def market_watch(cars, today, post=requests.post, log=print):

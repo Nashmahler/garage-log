@@ -182,3 +182,27 @@ def test_grok_timeout_is_retried_once():
             raise core.requests.exceptions.ReadTimeout("slow")
         return "ok"
     assert core.post_with_retry(post, "u") == "ok" and len(tries) == 2
+
+
+def test_date_written_in_the_quote_wins():
+    results = [{"title": "t", "url": "https://hagerty.com/marketplace/auction/2022-Porsche-911/abc",
+                "date": "2026-12-20", "snippet": "Sold for $246,100 on 11/23/26"}]
+    kept, _ = core.verify_sales(results, {"sales": [{"result": 1, "price_usd": 246100, "date": None,
+                                                     "venue": "Hagerty", "quote": "Sold for $246,100 on 11/23/26"}]}, TODAY)
+    assert kept[0]["date"] == "2026-11-23"
+
+
+def test_results_pages_and_duplicates_are_dropped():
+    results = [
+        {"title": "results", "url": "https://bringatrailer.com/auctions/results/?watched=yes", "date": "2026-12-16",
+         "snippet": "Sold for USD $796,000 on 12/22/2026"},
+        {"title": "GT", "url": "https://bringatrailer.com/listing/2006-ford-gt-240/", "date": "2026-11-24",
+         "snippet": "sold for $796,000"},
+        {"title": "GT2", "url": "https://bringatrailer.com/listing/2006-ford-gt-241/", "date": "2026-11-25",
+         "snippet": "sold for $796,000"},
+    ]
+    reading = {"sales": [{"result": i, "price_usd": 796000, "date": None, "venue": "BaT", "quote": q}
+                         for i, q in ((1, "Sold for USD $796,000"), (2, "sold for $796,000"), (3, "sold for $796,000"))]}
+    kept, dropped = core.verify_sales(results, reading, TODAY)
+    assert len(kept) == 1 and "listing/2006-ford-gt" in kept[0]["url"]
+    assert any("results or search page" in d for d in dropped) and any("duplicate" in d for d in dropped)
