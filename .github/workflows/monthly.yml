@@ -21,6 +21,8 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python -m pytest -q
       - name: Run the monthly job
+        id: job
+        continue-on-error: true   # still save what worked; the last step fails the run
         env:
           PERPLEXITY_API_KEY: ${{ secrets.PERPLEXITY_API_KEY }}
           XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
@@ -32,3 +34,8 @@ jobs:
           git add data/generated data/cache
           git diff --cached --quiet || git commit -m "Monthly report"
           git push
+      - name: Fail the run if any API call failed
+        if: steps.job.outcome == 'failure'
+        run: |
+          echo "::error::One or more Perplexity or Grok calls failed. See the 'Run the monthly job' step for the reason."
+          exit 1

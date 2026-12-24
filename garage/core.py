@@ -87,6 +87,12 @@ def first_json(text):
     raise ValueError("no JSON object in reply")
 
 
+def raise_with_reason(r):
+    """Like raise_for_status, but keeps the API's own explanation (first 300 chars) in the error."""
+    if r.status_code >= 400:
+        raise RuntimeError(f"HTTP {r.status_code} from {r.url.split('?')[0]}: {r.text[:300].strip()}")
+
+
 def cached_call(kind, key_obj, call):
     """Call once per distinct input; later runs reuse the saved reply."""
     key = hashlib.sha256(json.dumps(key_obj, sort_keys=True).encode()).hexdigest()[:16]
@@ -112,7 +118,7 @@ def ask_perplexity(car, today, post=requests.post):
              json={"effort": "fast", "input": prompt, "max_output_tokens": 1200,
                    "tools": [{"type": "web_search", "max_results": 10,
                               "filters": {"search_recency_filter": "month"}}]})
-    r.raise_for_status()
+    raise_with_reason(r)
     return r.json()
 
 
@@ -164,15 +170,16 @@ def market_watch(cars, today, post=requests.post, log=print):
     results, calls = {}, 0
     for model_key in sorted({f"{c['year']} {c['model']}" for c in cars}):
         car = next(c for c in cars if f"{c['year']} {c['model']}" == model_key)
+        failed = False
         try:
             payload, fresh = cached_call("perplexity", {"model": model_key, "month": month},
                                          lambda: _limited(calls, MAX_PERPLEXITY_CALLS, lambda: ask_perplexity(car, today, post)))
             calls += fresh
             sales, dropped = verify_sales(payload, today)
         except Exception as exc:  # one model failing must not stop the run
-            sales, dropped = [], [f"{type(exc).__name__}: {exc}"]
+            sales, dropped, failed = [], [f"{type(exc).__name__}: {exc}"], True
             log(f"FAILED market watch for {model_key}: {dropped[0]}")
-        results[model_key] = {"sales": sales, "dropped": dropped, "checked": today.isoformat()}
+        results[model_key] = {"sales": sales, "dropped": dropped, "checked": today.isoformat(), "failed": failed}
         log(f"market {model_key}: {len(sales)} verified, {len(dropped)} dropped")
     return results
 
@@ -209,7 +216,7 @@ def ask_grok(text, owner_cars, today, post=requests.post):
              headers={"Authorization": f"Bearer {os.environ['XAI_API_KEY']}", "Content-Type": "application/json"},
              json={"model": GROK_MODEL, "input": prompt,
                    "text": {"format": {"type": "json_schema", "name": "pickup_request", "schema": TASK_SCHEMA}}})
-    r.raise_for_status()
+    raise_with_reason(r)
     return r.json()
 
 
@@ -281,6 +288,8 @@ def owner_report(car, checkins, market, today, market_ran=True):
     body += ["", "Market watch:"]
     if not market_ran:
         body.append("• Not checked yet this month.")
+    elif m.get("failed"):
+        body.append("• Couldn't check recent sales this month. We'll try again next month.")
     elif m.get("sales"):
         body += [f"• {s['venue']}, {date.fromisoformat(s['date']):%b %-d}: ${s['price_usd']:,} ({s['source']})" for s in m["sales"]]
     else:
@@ -306,4 +315,8 @@ def run(today=None, now=None, post=requests.post, log=print):
     save(OUT / "tasks.json", {"generated": now.isoformat(timespec="minutes"), "tasks": tasks})
     save(OUT / "reports.json", {"generated": now.isoformat(timespec="minutes"),
                                 "market_ran": bool(market), "reports": reports})
-    return {"market": market, "tasks": tasks, "reports": reports}
+    failures = [k for k, v in market.items() if v.get("failed")] + \
+               [t["text_id"] for t in tasks if str(t.get("reason", "")).startswith("couldn't read the text")]
+    if failures:
+        log(f"{len(failures)} API call(s) failed: {', '.join(failures)}")
+    return {"market": market, "tasks": tasks, "reports": reports, "failures": failures}

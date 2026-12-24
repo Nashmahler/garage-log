@@ -122,3 +122,20 @@ def test_report_is_built_in_code_and_never_invents_sales():
     assert "No verified public sales" in none["text"]
     not_run = core.owner_report(CAR, checkins, {}, TODAY, market_ran=False)
     assert "Not checked yet" in not_run["text"]
+
+
+def test_a_failed_search_says_so_instead_of_no_sales():
+    failed = core.owner_report(CAR, [], {"2022 Porsche 911 GT3": {"sales": [], "failed": True}}, TODAY)
+    assert "Couldn't check" in failed["text"] and "No verified" not in failed["text"]
+
+
+def test_api_error_keeps_the_reason_and_run_reports_failure(tmp_path, monkeypatch):
+    monkeypatch.setattr(core, "CACHE", tmp_path)
+    monkeypatch.setenv("PERPLEXITY_API_KEY", "test")
+
+    class R:
+        status_code, url, text = 403, "https://api.perplexity.ai/v1/agent", '{"error": "insufficient credits"}'
+    out = core.market_watch([CAR], TODAY, lambda *a, **k: R(), log=lambda *_: None)
+    entry = out["2022 Porsche 911 GT3"]
+    assert entry["failed"] and "insufficient credits" in entry["dropped"][0]
+    assert not list(tmp_path.rglob("*.json"))  # failures are never cached
