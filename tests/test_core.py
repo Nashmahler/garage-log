@@ -166,3 +166,19 @@ def test_api_error_keeps_the_reason_and_run_reports_failure(tmp_path, monkeypatc
     entry = out["2022 Porsche 911 GT3"]
     assert entry["failed"] and "insufficient credits" in entry["dropped"][0]
     assert not list(tmp_path.rglob("*.json"))  # failures are never cached
+
+
+def test_search_only_asks_for_recent_pages_on_auction_sites():
+    body = core.search_body(CAR, TODAY)
+    assert body["search_after_date_filter"] == "11/07/2026" and "bringatrailer.com" in body["search_domain_filter"]
+
+
+def test_grok_timeout_is_retried_once():
+    tries = []
+
+    def post(url, **kw):
+        tries.append(1)
+        if len(tries) == 1:
+            raise core.requests.exceptions.ReadTimeout("slow")
+        return "ok"
+    assert core.post_with_retry(post, "u") == "ok" and len(tries) == 2

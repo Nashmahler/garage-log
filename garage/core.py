@@ -89,6 +89,17 @@ def first_json(text):
     raise ValueError("no JSON object in reply")
 
 
+GROK_TIMEOUT = 180
+
+
+def post_with_retry(post, url, **kw):
+    """One retry on a timeout: thinking models are sometimes slow on a long prompt."""
+    try:
+        return post(url, **kw)
+    except requests.exceptions.Timeout:
+        return post(url, **kw)
+
+
 def raise_with_reason(r):
     """Like raise_for_status, but keeps the API's own explanation (first 300 chars) in the error."""
     if r.status_code >= 400:
@@ -129,11 +140,16 @@ SALES_SCHEMA = {
 }
 
 
-def search_sales(car, post=requests.post):
+def search_body(car, today):
+    return {"query": f"{car['year']} {car['model']} sold for", "max_results": 10, "country": "US",
+            "max_tokens_per_page": 500, "search_domain_filter": AUCTION_SITES,
+            "search_after_date_filter": (today - timedelta(days=MARKET_WINDOW_DAYS)).strftime("%m/%d/%Y")}
+
+
+def search_sales(car, today, post=requests.post):
     r = post(PERPLEXITY_SEARCH_URL, timeout=60,
              headers={"Authorization": f"Bearer {os.environ['PERPLEXITY_API_KEY']}", "Content-Type": "application/json"},
-             json={"query": f"{car['year']} {car['model']} sold for", "max_results": 10, "country": "US",
-                   "max_tokens_per_page": 800, "search_domain_filter": AUCTION_SITES})
+             json=search_body(car, today))
     raise_with_reason(r)
     return r.json()
 
@@ -146,7 +162,7 @@ def ask_grok_for_sales(car, results, today, post=requests.post):
               "result number, the price in US dollars, the sale date if stated, the venue, and the exact words from "
               "that result's text that state the price (copy them exactly). Skip asking prices, estimates, bids "
               "that didn't sell, and other years or models. If there are none, return an empty list.\n\n" + listing)
-    r = post(GROK_URL, timeout=60,
+    r = post_with_retry(post, GROK_URL, timeout=GROK_TIMEOUT,
              headers={"Authorization": f"Bearer {os.environ['XAI_API_KEY']}", "Content-Type": "application/json"},
              json={"model": GROK_MODEL, "input": prompt,
                    "text": {"format": {"type": "json_schema", "name": "sales", "schema": SALES_SCHEMA}}})
@@ -211,8 +227,8 @@ def market_watch(cars, today, post=requests.post, log=print):
         car = next(c for c in cars if f"{c['year']} {c['model']}" == model_key)
         failed = False
         try:
-            found, fresh = cached_call("perplexity-search", {"model": model_key, "month": month},
-                                       lambda: _limited(calls["search"], MAX_PERPLEXITY_CALLS, lambda: search_sales(car, post)))
+            found, fresh = cached_call("perplexity-search", {"model": model_key, "month": month, "search": search_body(car, today)},
+                                       lambda: _limited(calls["search"], MAX_PERPLEXITY_CALLS, lambda: search_sales(car, today, post)))
             calls["search"] += fresh
             results = found.get("results", []) or []
             if results:
@@ -258,7 +274,7 @@ def ask_grok(text, owner_cars, today, post=requests.post):
               "Is this a request to have a car ready at a time? If yes, give the car_id they mean (null if none "
               "of their cars matches), the date and the time. Use null for anything they didn't say. "
               "'Morning' with no hour is null time.")
-    r = post(GROK_URL, timeout=60,
+    r = post_with_retry(post, GROK_URL, timeout=GROK_TIMEOUT,
              headers={"Authorization": f"Bearer {os.environ['XAI_API_KEY']}", "Content-Type": "application/json"},
              json={"model": GROK_MODEL, "input": prompt,
                    "text": {"format": {"type": "json_schema", "name": "pickup_request", "schema": TASK_SCHEMA}}})
