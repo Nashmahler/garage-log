@@ -1,34 +1,58 @@
 {
- "generated": "2026-12-24T08:09",
+ "generated": "2026-12-24T15:25",
  "market_ran": true,
  "reports": [
   {
    "car_id": 1,
-   "text": "Hi James, here's your December report for the 2022 Porsche 911 GT3:\n\n\u2713 Battery checked 2x, last reading 12.6V\n\u2713 Maintenance wash 1x\n\u2713 1 photo added to your car's history\n\nMarket watch:\n\u2022 Hagerty Marketplace, Nov 23: $246,100 (hagerty.com)\n\n\u2014 Your storage team",
+   "text": "Hi James, here's your December report for the 2022 Porsche 911 GT3:\n\n\u2713 Battery checked 2x, last reading 12.6V\n\u2713 Maintenance wash 1x\n\u2713 1 photo added to your car's history\n\nMarket watch:\n\u2022 Bring a Trailer, Sep 23: $263,000 (bringatrailer.com)\n\u2022 Bring a Trailer, Jul 24: $275,000 (bringatrailer.com)\n\u2022 Bring a Trailer, Jul 17: $233,000 (bringatrailer.com)\n\u2022 Bring a Trailer, Jul 12: $225,000 (bringatrailer.com)\n\n\u2014 Your storage team",
    "sales": [
     {
-     "date": "2026-11-23",
-     "venue": "Hagerty Marketplace",
-     "price_usd": 246100,
-     "url": "https://www.hagerty.com/marketplace/auction/2022-Porsche-911/5IJfweQkrY59WfxapmAirD",
-     "source": "hagerty.com",
-     "quote": "Sold for $246,100 on 11/23/26"
+     "date": "2026-09-23",
+     "venue": "Bring a Trailer",
+     "price_usd": 263000,
+     "url": "https://bringatrailer.com/listing/2022-porsche-911-gt3-touring-168/",
+     "source": "bringatrailer.com",
+     "quote": "sold for $263,000"
+    },
+    {
+     "date": "2026-07-24",
+     "venue": "Bring a Trailer",
+     "price_usd": 275000,
+     "url": "https://bringatrailer.com/listing/2022-porsche-911-gt3-156/",
+     "source": "bringatrailer.com",
+     "quote": "sold for $275,000"
+    },
+    {
+     "date": "2026-07-17",
+     "venue": "Bring a Trailer",
+     "price_usd": 233000,
+     "url": "https://bringatrailer.com/listing/2022-porsche-911-gt3-155/",
+     "source": "bringatrailer.com",
+     "quote": "sold for $233,000"
+    },
+    {
+     "date": "2026-07-12",
+     "venue": "Bring a Trailer",
+     "price_usd": 225000,
+     "url": "https://bringatrailer.com/listing/2022-porsche-911-gt3-153/",
+     "source": "bringatrailer.com",
+     "quote": "sold for $225,000"
     }
    ]
   },
   {
    "car_id": 2,
-   "text": "Hi Elena, here's your December report for the 1967 Ferrari 275 GTB/4:\n\n\u2713 Battery checked 2x, last reading 12.7V\n\u2713 Started and run 1x\n\u2713 Maintenance wash 1x\n\u2713 2 photos added to your car's history\n\nMarket watch:\n\u2022 No verified public sales of your model in the last 45 days.\n\n\u2014 Your storage team",
+   "text": "Hi Elena, here's your December report for the 1967 Ferrari 275 GTB/4:\n\n\u2713 Battery checked 2x, last reading 12.7V\n\u2713 Started and run 1x\n\u2713 Maintenance wash 1x\n\u2713 2 photos added to your car's history\n\nMarket watch:\n\u2022 No verified public sales of your model in the last 6 months.\n\n\u2014 Your storage team",
    "sales": []
   },
   {
    "car_id": 3,
-   "text": "Hi David, here's your December report for the 2015 Porsche 918 Spyder:\n\n\u2713 Battery checked 2x, last reading 12.5V\n\u2713 Started and run 1x\n\u2713 Maintenance wash 1x\n\u2713 2 photos added to your car's history\n\nMarket watch:\n\u2022 No verified public sales of your model in the last 45 days.\n\n\u2014 Your storage team",
+   "text": "Hi David, here's your December report for the 2015 Porsche 918 Spyder:\n\n\u2713 Battery checked 2x, last reading 12.5V\n\u2713 Started and run 1x\n\u2713 Maintenance wash 1x\n\u2713 2 photos added to your car's history\n\nMarket watch:\n\u2022 No verified public sales of your model in the last 6 months.\n\n\u2014 Your storage team",
    "sales": []
   },
   {
    "car_id": 4,
-   "text": "Hi Marcus, here's your December report for the 2006 Ford GT:\n\n\u2713 Battery checked 2x, last reading 12.6V\n\u2713 Maintenance wash 1x\n\u2713 1 photo added to your car's history\n\nMarket watch:\n\u2022 Bring a Trailer, Nov 30: $700,000 (bringatrailer.com)\n\u2022 Bring a Trailer, Nov 24: $796,000 (bringatrailer.com)\n\u2022 Bring a Trailer, Nov 16: $605,000 (bringatrailer.com)\n\n\u2014 Your storage team",
+   "text": "Hi Marcus, here's your December report for the 2006 Ford GT:\n\n\u2713 Battery checked 2x, last reading 12.6V\n\u2713 Maintenance wash 1x\n\u2713 1 photo added to your car's history\n\nMarket watch:\n\u2022 Bring a Trailer, Nov 30: $700,000 (bringatrailer.com)\n\u2022 Bring a Trailer, Nov 24: $796,000 (bringatrailer.com)\n\u2022 Bring a Trailer, Nov 16: $605,000 (bringatrailer.com)\n\u2022 Bring a Trailer, Nov 5: $1,250,000 (bringatrailer.com)\n\u2022 Bring a Trailer, Oct 12: $1,445,000 (bringatrailer.com)\n\n\u2014 Your storage team",
    "sales": [
     {
      "date": "2026-11-30",
@@ -36,7 +60,7 @@
      "price_usd": 700000,
      "url": "https://bringatrailer.com/listing/2006-ford-gt-242/",
      "source": "bringatrailer.com",
-     "quote": "Sold by **Bulletmotorsportsinc** to **Rarri95** for **USD $700,000**"
+     "quote": "Sold for **USD $700,000**"
     },
     {
      "date": "2026-11-24",
@@ -53,17 +77,42 @@
      "url": "https://bringatrailer.com/listing/2006-ford-gt-237/",
      "source": "bringatrailer.com",
      "quote": "sold for $605,000"
+    },
+    {
+     "date": "2026-11-05",
+     "venue": "Bring a Trailer",
+     "price_usd": 1250000,
+     "url": "https://bringatrailer.com/listing/2006-ford-gt-235/",
+     "source": "bringatrailer.com",
+     "quote": "sold for $1,250,000"
+    },
+    {
+     "date": "2026-10-12",
+     "venue": "Bring a Trailer",
+     "price_usd": 1445000,
+     "url": "https://bringatrailer.com/listing/2006-ford-gt-heritage-edition-52/",
+     "source": "bringatrailer.com",
+     "quote": "sold for $1,445,000"
     }
    ]
   },
   {
    "car_id": 5,
-   "text": "Hi Priya, here's your December report for the 2024 Mercedes-AMG G 63:\n\n\u2713 Battery checked 3x, last reading 12.6V\n\u2713 Started and run 1x\n\u2713 Maintenance wash 1x\n\u2713 2 photos added to your car's history\n\nMarket watch:\n\u2022 No verified public sales of your model in the last 45 days.\n\n\u2014 Your storage team",
-   "sales": []
+   "text": "Hi Priya, here's your December report for the 2024 Mercedes-AMG G 63:\n\n\u2713 Battery checked 3x, last reading 12.6V\n\u2713 Started and run 1x\n\u2713 Maintenance wash 1x\n\u2713 2 photos added to your car's history\n\nMarket watch:\n\u2022 Bring a Trailer, Sep 29: $161,000 (bringatrailer.com)\n\n\u2014 Your storage team",
+   "sales": [
+    {
+     "date": "2026-09-29",
+     "venue": "Bring a Trailer",
+     "price_usd": 161000,
+     "url": "https://bringatrailer.com/listing/2024-mercedes-amg-g63-16/",
+     "source": "bringatrailer.com",
+     "quote": "sold for $161,000"
+    }
+   ]
   },
   {
    "car_id": 6,
-   "text": "Hi Tom, here's your December report for the 1995 BMW M3:\n\n\u2713 Battery checked 1x, last reading 12.7V\n\u2713 Started and run 1x\n\u2713 1 photo added to your car's history\n\nMarket watch:\n\u2022 Bring a Trailer, Dec 6: $30,423 (bringatrailer.com)\n\u2022 Bring a Trailer, Dec 1: $14,500 (bringatrailer.com)\n\n\u2014 Your storage team",
+   "text": "Hi Tom, here's your December report for the 1995 BMW M3:\n\n\u2713 Battery checked 1x, last reading 12.7V\n\u2713 Started and run 1x\n\u2713 1 photo added to your car's history\n\nMarket watch:\n\u2022 Bring a Trailer, Dec 6: $30,423 (bringatrailer.com)\n\u2022 Bring a Trailer, Dec 1: $14,500 (bringatrailer.com)\n\u2022 Bring a Trailer, Oct 11: $16,000 (bringatrailer.com)\n\u2022 Bring a Trailer, Sep 29: $17,000 (bringatrailer.com)\n\u2022 Bring a Trailer, Aug 20: $15,000 (bringatrailer.com)\n\n\u2014 Your storage team",
    "sales": [
     {
      "date": "2026-12-06",
@@ -80,18 +129,83 @@
      "url": "https://bringatrailer.com/listing/1995-bmw-m3-393/",
      "source": "bringatrailer.com",
      "quote": "sold for $14,500"
+    },
+    {
+     "date": "2026-10-11",
+     "venue": "Bring a Trailer",
+     "price_usd": 16000,
+     "url": "https://bringatrailer.com/listing/1995-bmw-m3-314-2/",
+     "source": "bringatrailer.com",
+     "quote": "sold for $16,000"
+    },
+    {
+     "date": "2026-09-29",
+     "venue": "Bring a Trailer",
+     "price_usd": 17000,
+     "url": "https://bringatrailer.com/listing/1995-bmw-m3-383/",
+     "source": "bringatrailer.com",
+     "quote": "sold for $17,000"
+    },
+    {
+     "date": "2026-08-20",
+     "venue": "Bring a Trailer",
+     "price_usd": 15000,
+     "url": "https://bringatrailer.com/listing/1995-bmw-m3-377/",
+     "source": "bringatrailer.com",
+     "quote": "sold for $15,000"
     }
    ]
   },
   {
    "car_id": 7,
-   "text": "Hi Alex, here's your December report for the 2021 Ferrari 812 Superfast:\n\n\u2713 Battery checked 2x, last reading 12.8V\n\u2713 Started and run 1x\n\u2713 Maintenance wash 1x\n\u2713 2 photos added to your car's history\n\nMarket watch:\n\u2022 No verified public sales of your model in the last 45 days.\n\n\u2014 Your storage team",
+   "text": "Hi Alex, here's your December report for the 2021 Ferrari 812 Superfast:\n\n\u2713 Battery checked 2x, last reading 12.8V\n\u2713 Started and run 1x\n\u2713 Maintenance wash 1x\n\u2713 2 photos added to your car's history\n\nMarket watch:\n\u2022 No verified public sales of your model in the last 6 months.\n\n\u2014 Your storage team",
    "sales": []
   },
   {
    "car_id": 8,
-   "text": "Hi Nina, here's your December report for the 1966 Ford Bronco:\n\n\u2713 Battery checked 2x, last reading 12.8V\n\u2713 Started and run 1x\n\u2713 Maintenance wash 1x\n\u2713 2 photos added to your car's history\n\nMarket watch:\n\u2022 No verified public sales of your model in the last 45 days.\n\n\u2014 Your storage team",
-   "sales": []
+   "text": "Hi Nina, here's your December report for the 1966 Ford Bronco:\n\n\u2713 Battery checked 2x, last reading 12.8V\n\u2713 Started and run 1x\n\u2713 Maintenance wash 1x\n\u2713 2 photos added to your car's history\n\nMarket watch:\n\u2022 Hagerty Marketplace, Dec 23: $31,788 (hagerty.com)\n\u2022 Bring a Trailer, Nov 1: $9,000 (bringatrailer.com)\n\u2022 Bring a Trailer, Sep 15: $52,000 (bringatrailer.com)\n\u2022 Bring a Trailer, Sep 11: $34,250 (bringatrailer.com)\n\u2022 Bring a Trailer, Aug 24: $41,500 (bringatrailer.com)\n\n\u2014 Your storage team",
+   "sales": [
+    {
+     "date": "2026-12-23",
+     "venue": "Hagerty Marketplace",
+     "price_usd": 31788,
+     "url": "https://www.hagerty.com/marketplace/ford/bronco",
+     "source": "hagerty.com",
+     "quote": "Sold for $31,788"
+    },
+    {
+     "date": "2026-11-01",
+     "venue": "Bring a Trailer",
+     "price_usd": 9000,
+     "url": "https://bringatrailer.com/listing/1966-ford-bronco-310/",
+     "source": "bringatrailer.com",
+     "quote": "Sold for **USD $9,000**"
+    },
+    {
+     "date": "2026-09-15",
+     "venue": "Bring a Trailer",
+     "price_usd": 52000,
+     "url": "https://bringatrailer.com/listing/1966-ford-bronco-303/",
+     "source": "bringatrailer.com",
+     "quote": "sold for $52,000"
+    },
+    {
+     "date": "2026-09-11",
+     "venue": "Bring a Trailer",
+     "price_usd": 34250,
+     "url": "https://bringatrailer.com/listing/1966-ford-bronco-302/",
+     "source": "bringatrailer.com",
+     "quote": "sold for $34,250"
+    },
+    {
+     "date": "2026-08-24",
+     "venue": "Bring a Trailer",
+     "price_usd": 41500,
+     "url": "https://bringatrailer.com/listing/1966-ford-bronco-296/",
+     "source": "bringatrailer.com",
+     "quote": "sold for $41,500"
+    }
+   ]
   }
  ]
 }

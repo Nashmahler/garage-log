@@ -1,19 +1,56 @@
 {
- "generated": "2026-12-24T08:09",
+ "generated": "2026-12-24T15:25",
  "models": {
   "1966 Ford Bronco": {
-   "sales": [],
-   "dropped": [
-    "search found no pages"
+   "sales": [
+    {
+     "date": "2026-12-23",
+     "venue": "Hagerty Marketplace",
+     "price_usd": 31788,
+     "url": "https://www.hagerty.com/marketplace/ford/bronco",
+     "source": "hagerty.com",
+     "quote": "Sold for $31,788"
+    },
+    {
+     "date": "2026-11-01",
+     "venue": "Bring a Trailer",
+     "price_usd": 9000,
+     "url": "https://bringatrailer.com/listing/1966-ford-bronco-310/",
+     "source": "bringatrailer.com",
+     "quote": "Sold for **USD $9,000**"
+    },
+    {
+     "date": "2026-09-15",
+     "venue": "Bring a Trailer",
+     "price_usd": 52000,
+     "url": "https://bringatrailer.com/listing/1966-ford-bronco-303/",
+     "source": "bringatrailer.com",
+     "quote": "sold for $52,000"
+    },
+    {
+     "date": "2026-09-11",
+     "venue": "Bring a Trailer",
+     "price_usd": 34250,
+     "url": "https://bringatrailer.com/listing/1966-ford-bronco-302/",
+     "source": "bringatrailer.com",
+     "quote": "sold for $34,250"
+    },
+    {
+     "date": "2026-08-24",
+     "venue": "Bring a Trailer",
+     "price_usd": 41500,
+     "url": "https://bringatrailer.com/listing/1966-ford-bronco-296/",
+     "source": "bringatrailer.com",
+     "quote": "sold for $41,500"
+    }
    ],
+   "dropped": [],
    "checked": "2026-12-24",
    "failed": false
   },
   "1967 Ferrari 275 GTB/4": {
    "sales": [],
-   "dropped": [
-    "search found no pages"
-   ],
+   "dropped": [],
    "checked": "2026-12-24",
    "failed": false
   },
@@ -34,9 +71,35 @@
      "url": "https://bringatrailer.com/listing/1995-bmw-m3-393/",
      "source": "bringatrailer.com",
      "quote": "sold for $14,500"
+    },
+    {
+     "date": "2026-10-11",
+     "venue": "Bring a Trailer",
+     "price_usd": 16000,
+     "url": "https://bringatrailer.com/listing/1995-bmw-m3-314-2/",
+     "source": "bringatrailer.com",
+     "quote": "sold for $16,000"
+    },
+    {
+     "date": "2026-09-29",
+     "venue": "Bring a Trailer",
+     "price_usd": 17000,
+     "url": "https://bringatrailer.com/listing/1995-bmw-m3-383/",
+     "source": "bringatrailer.com",
+     "quote": "sold for $17,000"
+    },
+    {
+     "date": "2026-08-20",
+     "venue": "Bring a Trailer",
+     "price_usd": 15000,
+     "url": "https://bringatrailer.com/listing/1995-bmw-m3-377/",
+     "source": "bringatrailer.com",
+     "quote": "sold for $15,000"
     }
    ],
-   "dropped": [],
+   "dropped": [
+    "result [7] is a results or search page, not one car's listing"
+   ],
    "checked": "2026-12-24",
    "failed": false
   },
@@ -48,7 +111,7 @@
      "price_usd": 700000,
      "url": "https://bringatrailer.com/listing/2006-ford-gt-242/",
      "source": "bringatrailer.com",
-     "quote": "Sold by **Bulletmotorsportsinc** to **Rarri95** for **USD $700,000**"
+     "quote": "Sold for **USD $700,000**"
     },
     {
      "date": "2026-11-24",
@@ -65,11 +128,25 @@
      "url": "https://bringatrailer.com/listing/2006-ford-gt-237/",
      "source": "bringatrailer.com",
      "quote": "sold for $605,000"
+    },
+    {
+     "date": "2026-11-05",
+     "venue": "Bring a Trailer",
+     "price_usd": 1250000,
+     "url": "https://bringatrailer.com/listing/2006-ford-gt-235/",
+     "source": "bringatrailer.com",
+     "quote": "sold for $1,250,000"
+    },
+    {
+     "date": "2026-10-12",
+     "venue": "Bring a Trailer",
+     "price_usd": 1445000,
+     "url": "https://bringatrailer.com/listing/2006-ford-gt-heritage-edition-52/",
+     "source": "bringatrailer.com",
+     "quote": "sold for $1,445,000"
     }
    ],
-   "dropped": [
-    "result [6] is a results or search page, not one car's listing"
-   ],
+   "dropped": [],
    "checked": "2026-12-24",
    "failed": false
   },
@@ -90,20 +167,55 @@
   "2022 Porsche 911 GT3": {
    "sales": [
     {
-     "date": "2026-11-23",
-     "venue": "Hagerty Marketplace",
-     "price_usd": 246100,
-     "url": "https://www.hagerty.com/marketplace/auction/2022-Porsche-911/5IJfweQkrY59WfxapmAirD",
-     "source": "hagerty.com",
-     "quote": "Sold for $246,100 on 11/23/26"
+     "date": "2026-09-23",
+     "venue": "Bring a Trailer",
+     "price_usd": 263000,
+     "url": "https://bringatrailer.com/listing/2022-porsche-911-gt3-touring-168/",
+     "source": "bringatrailer.com",
+     "quote": "sold for $263,000"
+    },
+    {
+     "date": "2026-07-24",
+     "venue": "Bring a Trailer",
+     "price_usd": 275000,
+     "url": "https://bringatrailer.com/listing/2022-porsche-911-gt3-156/",
+     "source": "bringatrailer.com",
+     "quote": "sold for $275,000"
+    },
+    {
+     "date": "2026-07-17",
+     "venue": "Bring a Trailer",
+     "price_usd": 233000,
+     "url": "https://bringatrailer.com/listing/2022-porsche-911-gt3-155/",
+     "source": "bringatrailer.com",
+     "quote": "sold for $233,000"
+    },
+    {
+     "date": "2026-07-12",
+     "venue": "Bring a Trailer",
+     "price_usd": 225000,
+     "url": "https://bringatrailer.com/listing/2022-porsche-911-gt3-153/",
+     "source": "bringatrailer.com",
+     "quote": "sold for $225,000"
     }
    ],
-   "dropped": [],
+   "dropped": [
+    "duplicate of a sale already listed: $263,000 on bringatrailer.com"
+   ],
    "checked": "2026-12-24",
    "failed": false
   },
   "2024 Mercedes-AMG G 63": {
-   "sales": [],
+   "sales": [
+    {
+     "date": "2026-09-29",
+     "venue": "Bring a Trailer",
+     "price_usd": 161000,
+     "url": "https://bringatrailer.com/listing/2024-mercedes-amg-g63-16/",
+     "source": "bringatrailer.com",
+     "quote": "sold for $161,000"
+    }
+   ],
    "dropped": [],
    "checked": "2026-12-24",
    "failed": false

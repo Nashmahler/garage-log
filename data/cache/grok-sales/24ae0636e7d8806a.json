@@ -1,0 +1,131 @@
+{
+ "created_at": 1798126196,
+ "completed_at": 1798126220,
+ "id": "b01af1ea-c3dc-95bb-8a11-cd317d5c60ad",
+ "max_output_tokens": null,
+ "model": "grok-4.7",
+ "object": "response",
+ "output": [
+  {
+   "id": "rs_b01af1ea-c3dc-95bb-8a11-cd317d5c60ad",
+   "summary": [
+    {
+     "text": "I need to extract completed sales of the 2024 Mercedes-AMG G 63 with stated sold prices from the search results.\n\nResult [1] shows a completed sale of the 2024 Mercedes-AMG G 63 Grand Edition for USD $161,000 on October 29, 2026, sold by ride4rodes to kmchi43 at BaT Auctions.\n\nResult [2] is a closed auction with a high bid of USD $159,000 that failed to meet the reserve. It does not count as a completed sale. Other listings showing current bids or estimates were also skipped.\n\nResults [3] through [6] are also closed auctions with high bids that failed to meet the reserve. One result shows a 6x6 conversion and another shows a Brabus 800, neither matching the exact year and model. Window sticker prices are MSRP and not completed sales.\n\nThe Classic.com listings are all asking prices or unconfirmed sales, not completed sales. Only result [1] qualifies as a completed sale with a stated sold price.",
+     "type": "summary_text"
+    }
+   ],
+   "type": "reasoning",
+   "status": "completed",
+   "encrypted_content": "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"
+  },
+  {
+   "content": [
+    {
+     "type": "output_text",
+     "text": "{\"sales\":[{\"result\":1,\"price_usd\":161000,\"date\":\"2026-10-29\",\"venue\":\"Bring a Trailer\",\"quote\":\"sold for $161,000\"}]}",
+     "logprobs": [],
+     "annotations": []
+    }
+   ],
+   "id": "msg_b01af1ea-c3dc-95bb-8a11-cd317d5c60ad",
+   "role": "assistant",
+   "type": "message",
+   "status": "completed"
+  }
+ ],
+ "parallel_tool_calls": true,
+ "previous_response_id": null,
+ "reasoning": {
+  "effort": "high",
+  "summary": "detailed"
+ },
+ "temperature": 0.7,
+ "text": {
+  "format": {
+   "type": "json_schema",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "sales": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "result": {
+         "type": "integer",
+         "description": "number of the search result the sale came from"
+        },
+        "price_usd": {
+         "type": "integer"
+        },
+        "date": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "description": "YYYY-MM-DD sale date if the text gives one"
+        },
+        "venue": {
+         "type": "string"
+        },
+        "quote": {
+         "type": "string",
+         "description": "the exact words from that result that state the price"
+        }
+       },
+       "required": [
+        "result",
+        "price_usd",
+        "date",
+        "venue",
+        "quote"
+       ]
+      }
+     }
+    },
+    "required": [
+     "sales"
+    ]
+   }
+  }
+ },
+ "tool_choice": "auto",
+ "tools": [],
+ "top_p": 0.95,
+ "usage": {
+  "input_tokens": 4181,
+  "input_tokens_details": {
+   "cached_tokens": 1152
+  },
+  "output_tokens": 1825,
+  "output_tokens_details": {
+   "reasoning_tokens": 1782
+  },
+  "total_tokens": 6006,
+  "num_sources_used": 0,
+  "num_server_side_tools_used": 0,
+  "cost_in_usd_ticks": 175840000,
+  "context_details": {
+   "input_tokens": 4181,
+   "output_tokens": 1832
+  }
+ },
+ "user": null,
+ "incomplete_details": null,
+ "status": "completed",
+ "store": true,
+ "metadata": {
+  "system_fingerprint": "fp_f434a5e7933eba9f"
+ },
+ "background": false,
+ "service_tier": "default",
+ "truncation": "disabled",
+ "top_logprobs": 0,
+ "presence_penalty": 0.0,
+ "frequency_penalty": 0.0,
+ "prompt_cache_key": null,
+ "max_tool_calls": null,
+ "safety_identifier": null,
+ "error": null,
+ "instructions": null
+}

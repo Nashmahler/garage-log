@@ -1,0 +1,131 @@
+{
+ "created_at": 1798126027,
+ "completed_at": 1798126042,
+ "id": "3605b3eb-a6ec-91f5-9093-3871c9d6ef35",
+ "max_output_tokens": null,
+ "model": "grok-4.7",
+ "object": "response",
+ "output": [
+  {
+   "id": "rs_3605b3eb-a6ec-91f5-9093-3871c9d6ef35",
+   "summary": [
+    {
+     "text": "I will extract completed sales of the 1995 BMW M3 with stated sold prices from the provided search results.\n\nFive completed sales were found. Prices range from $14,500 to $37,250. Dates span August through December 2026. Exact price quotes are being gathered.\n\nFour more completed sales were found. Prices range from $15,000 to $36,500. Dates span September through November 2026. All are on Bring a Trailer.\n\nI am selecting the exact price phrases from each result's text. The first sale will use \"sold for $14,500 on December 11, 2026\".",
+     "type": "summary_text"
+    }
+   ],
+   "type": "reasoning",
+   "status": "completed",
+   "encrypted_content": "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"
+  },
+  {
+   "content": [
+    {
+     "type": "output_text",
+     "text": "{\"sales\":[{\"result\":1,\"price_usd\":14500,\"date\":\"2026-12-11\",\"venue\":\"Bring a Trailer\",\"quote\":\"sold for $14,500\"},{\"result\":2,\"price_usd\":17000,\"date\":\"2026-10-30\",\"venue\":\"Bring a Trailer\",\"quote\":\"sold for $17,000\"},{\"result\":3,\"price_usd\":37250,\"date\":\"2026-09-05\",\"venue\":\"Bring a Trailer\",\"quote\":\"sold for $37,250\"},{\"result\":4,\"price_usd\":30423,\"date\":\"2026-12-21\",\"venue\":\"Bring a Trailer\",\"quote\":\"sold for $30,423\"},{\"result\":5,\"price_usd\":22055,\"date\":\"2026-08-11\",\"venue\":\"Bring a Trailer\",\"quote\":\"sold for $22,055\"},{\"result\":6,\"price_usd\":36500,\"date\":\"2026-09-13\",\"venue\":\"Bring a Trailer\",\"quote\":\"sold for $36,500\"},{\"result\":7,\"price_usd\":30000,\"date\":\"2026-09-19\",\"venue\":\"Bring a Trailer\",\"quote\":\"sold for $30,000\"},{\"result\":8,\"price_usd\":16000,\"date\":\"2026-11-14\",\"venue\":\"Bring a Trailer\",\"quote\":\"sold for $16,000\"},{\"result\":9,\"price_usd\":15000,\"date\":\"2026-09-09\",\"venue\":\"Bring a Trailer\",\"quote\":\"sold for $15,000\"}]}",
+     "logprobs": [],
+     "annotations": []
+    }
+   ],
+   "id": "msg_3605b3eb-a6ec-91f5-9093-3871c9d6ef35",
+   "role": "assistant",
+   "type": "message",
+   "status": "completed"
+  }
+ ],
+ "parallel_tool_calls": true,
+ "previous_response_id": null,
+ "reasoning": {
+  "effort": "high",
+  "summary": "detailed"
+ },
+ "temperature": 0.7,
+ "text": {
+  "format": {
+   "type": "json_schema",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "sales": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "result": {
+         "type": "integer",
+         "description": "number of the search result the sale came from"
+        },
+        "price_usd": {
+         "type": "integer"
+        },
+        "date": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "description": "YYYY-MM-DD sale date if the text gives one"
+        },
+        "venue": {
+         "type": "string"
+        },
+        "quote": {
+         "type": "string",
+         "description": "the exact words from that result that state the price"
+        }
+       },
+       "required": [
+        "result",
+        "price_usd",
+        "date",
+        "venue",
+        "quote"
+       ]
+      }
+     }
+    },
+    "required": [
+     "sales"
+    ]
+   }
+  }
+ },
+ "tool_choice": "auto",
+ "tools": [],
+ "top_p": 0.95,
+ "usage": {
+  "input_tokens": 4559,
+  "input_tokens_details": {
+   "cached_tokens": 1152
+  },
+  "output_tokens": 1513,
+  "output_tokens_details": {
+   "reasoning_tokens": 1150
+  },
+  "total_tokens": 6072,
+  "num_sources_used": 0,
+  "num_server_side_tools_used": 0,
+  "cost_in_usd_ticks": 164680000,
+  "context_details": {
+   "input_tokens": 4559,
+   "output_tokens": 1520
+  }
+ },
+ "user": null,
+ "incomplete_details": null,
+ "status": "completed",
+ "store": true,
+ "metadata": {
+  "system_fingerprint": "fp_f434a5e7933eba9f"
+ },
+ "background": false,
+ "service_tier": "default",
+ "truncation": "disabled",
+ "top_logprobs": 0,
+ "presence_penalty": 0.0,
+ "frequency_penalty": 0.0,
+ "prompt_cache_key": null,
+ "max_tool_calls": null,
+ "safety_identifier": null,
+ "error": null,
+ "instructions": null
+}

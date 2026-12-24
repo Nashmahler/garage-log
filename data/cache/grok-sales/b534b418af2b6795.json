@@ -1,0 +1,131 @@
+{
+ "created_at": 1798126004,
+ "completed_at": 1798126026,
+ "id": "bdb0233f-70dc-9a37-8132-72fa2fde18ad",
+ "max_output_tokens": null,
+ "model": "grok-4.7",
+ "object": "response",
+ "output": [
+  {
+   "id": "rs_bdb0233f-70dc-9a37-8132-72fa2fde18ad",
+   "summary": [
+    {
+     "text": "I am extracting completed sales of the 1967 Ferrari 275 GTB/4 from the provided search results.\n\nThe result lists a 1967 Ferrari 275 GTB/4 NART Spider. This is a convertible variant, not the coupe version requested. I am weighing whether to include it.\n\nThe NART Spider is a convertible variant, not the coupe version. I will exclude it to match the exact model requested.\n\nThe sale date is not explicitly stated as a YYYY-MM-DD. The NART Spider is treated as a distinct model by auction houses.",
+     "type": "summary_text"
+    }
+   ],
+   "type": "reasoning",
+   "status": "completed",
+   "encrypted_content": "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"
+  },
+  {
+   "content": [
+    {
+     "type": "output_text",
+     "text": "{\"sales\":[]}",
+     "logprobs": [],
+     "annotations": []
+    }
+   ],
+   "id": "msg_bdb0233f-70dc-9a37-8132-72fa2fde18ad",
+   "role": "assistant",
+   "type": "message",
+   "status": "completed"
+  }
+ ],
+ "parallel_tool_calls": true,
+ "previous_response_id": null,
+ "reasoning": {
+  "effort": "high",
+  "summary": "detailed"
+ },
+ "temperature": 0.7,
+ "text": {
+  "format": {
+   "type": "json_schema",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "sales": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "result": {
+         "type": "integer",
+         "description": "number of the search result the sale came from"
+        },
+        "price_usd": {
+         "type": "integer"
+        },
+        "date": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "description": "YYYY-MM-DD sale date if the text gives one"
+        },
+        "venue": {
+         "type": "string"
+        },
+        "quote": {
+         "type": "string",
+         "description": "the exact words from that result that state the price"
+        }
+       },
+       "required": [
+        "result",
+        "price_usd",
+        "date",
+        "venue",
+        "quote"
+       ]
+      }
+     }
+    },
+    "required": [
+     "sales"
+    ]
+   }
+  }
+ },
+ "tool_choice": "auto",
+ "tools": [],
+ "top_p": 0.95,
+ "usage": {
+  "input_tokens": 1692,
+  "input_tokens_details": {
+   "cached_tokens": 1152
+  },
+  "output_tokens": 1393,
+  "output_tokens_details": {
+   "reasoning_tokens": 1389
+  },
+  "total_tokens": 3085,
+  "num_sources_used": 0,
+  "num_server_side_tools_used": 0,
+  "cost_in_usd_ticks": 100140000,
+  "context_details": {
+   "input_tokens": 1692,
+   "output_tokens": 1400
+  }
+ },
+ "user": null,
+ "incomplete_details": null,
+ "status": "completed",
+ "store": true,
+ "metadata": {
+  "system_fingerprint": "fp_f434a5e7933eba9f"
+ },
+ "background": false,
+ "service_tier": "default",
+ "truncation": "disabled",
+ "top_logprobs": 0,
+ "presence_penalty": 0.0,
+ "frequency_penalty": 0.0,
+ "prompt_cache_key": null,
+ "max_tool_calls": null,
+ "safety_identifier": null,
+ "error": null,
+ "instructions": null
+}

@@ -1,0 +1,131 @@
+{
+ "created_at": 1798126108,
+ "completed_at": 1798126123,
+ "id": "08f7c553-90d9-9c8e-90f4-20ad9e87ad5e",
+ "max_output_tokens": null,
+ "model": "grok-4.7",
+ "object": "response",
+ "output": [
+  {
+   "id": "rs_08f7c553-90d9-9c8e-90f4-20ad9e87ad5e",
+   "summary": [
+    {
+     "text": "I am extracting completed sales of the 2021 Ferrari 812 Superfast with a stated sold price.\n\nAll six results are for the 812 GTS, not the Superfast. No completed sales of the exact 2021 Ferrari 812 Superfast were found.",
+     "type": "summary_text"
+    }
+   ],
+   "type": "reasoning",
+   "status": "completed",
+   "encrypted_content": "ePwxgorsVGapXEsPxUyW4EdmorAU84IwoJyGJROoEs7YUX1NUnskahxiChvn99A5rC45cNe5P+UCVZagXbKxhNWc9HSch4lRabaPkom3PxxHlA5+JOMeNV0DjEVVJaF+9PMiY5bhpVrZS7uwca3Ngqpcx0u587eJQiIRO+kxkwWsWXJZw3+oyAUr25Oq4Bo2b6N0aAwsxo3ePDzkxnAl00ImbOBjti5gShtvlxhpu1rmmNYMk0mXnKKESKkX7mAYLgOvCDfQehiYQIOdiPXek3yvzfdyg3P84Y3oRQp3TpFtpxHWp0FY7/Ey8eg2X9ytNDi1yRY7bAYOAxn83RlKESI8uHzV4JSLuoPjj+Dg7np9DIB6o59Y8jECFK28LXEPRRq+KbBZxF4HcqmOSnf2EerGzR8pUMzFRE6XJFRVgFg/NrI6XLvJoWO9nHizUCYU+HUVbQjKb5ytFsffMW5d0yMVUUcYF/zUy4o9JmR1/Ald4Jta063E7D60EW096sd+2OtDSgFYcd0ZmkyL2F0TMiafXUShvl+FNxWGaU5UXmVnpB51z1txdwWcTOZQENKMeSMCdeNm7vlSu+HVXIZPDHFvIuC63AVb4PdamVo0CM7L3oMFWFb/EjZxARNfH8lZmwgAW9SvDXdngcBP2S+rWSa+i3Z6BnyVdR5Yvt1yGYlwdjwiOR8j77wJV9nY4WbYO/Luksgvnwtk3VLLOcyEbcLh9Q6i9bOwYbxpSICQbsDhcl4ymqRxp75s8IVLLtNCiHpAneJpiKqgtaLVIUzWXULdBRn1dGrlKXpfPuSkaNu97fl/81fmugOTCwZCV7ObIY9MOlLouFzM666y8ax01clwASR8OGwG2o4T1/arVn6NpQaXYQjp6+LQShQDYy8l4FG9uNggGysjWE7fJPlrwXGgshuVTqSSgn/cQpBQmDCrQ+mcEqN6H8hEhrxaZm1+3OdH5nv/ti1N8Ea6Hdvh8VTwqWtyuPDmc2YQSV6GgttIH1kIIbhKDyRSB8eLOOJW4JEfbRi4UkFEcCfvqpR84tkzgyHwZ4E"
+  },
+  {
+   "content": [
+    {
+     "type": "output_text",
+     "text": "{\"sales\":[]}",
+     "logprobs": [],
+     "annotations": []
+    }
+   ],
+   "id": "msg_08f7c553-90d9-9c8e-90f4-20ad9e87ad5e",
+   "role": "assistant",
+   "type": "message",
+   "status": "completed"
+  }
+ ],
+ "parallel_tool_calls": true,
+ "previous_response_id": null,
+ "reasoning": {
+  "effort": "high",
+  "summary": "detailed"
+ },
+ "temperature": 0.7,
+ "text": {
+  "format": {
+   "type": "json_schema",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "sales": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "result": {
+         "type": "integer",
+         "description": "number of the search result the sale came from"
+        },
+        "price_usd": {
+         "type": "integer"
+        },
+        "date": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "description": "YYYY-MM-DD sale date if the text gives one"
+        },
+        "venue": {
+         "type": "string"
+        },
+        "quote": {
+         "type": "string",
+         "description": "the exact words from that result that state the price"
+        }
+       },
+       "required": [
+        "result",
+        "price_usd",
+        "date",
+        "venue",
+        "quote"
+       ]
+      }
+     }
+    },
+    "required": [
+     "sales"
+    ]
+   }
+  }
+ },
+ "tool_choice": "auto",
+ "tools": [],
+ "top_p": 0.95,
+ "usage": {
+  "input_tokens": 4261,
+  "input_tokens_details": {
+   "cached_tokens": 1152
+  },
+  "output_tokens": 522,
+  "output_tokens_details": {
+   "reasoning_tokens": 518
+  },
+  "total_tokens": 4783,
+  "num_sources_used": 0,
+  "num_server_side_tools_used": 0,
+  "cost_in_usd_ticks": 99260000,
+  "context_details": {
+   "input_tokens": 4261,
+   "output_tokens": 529
+  }
+ },
+ "user": null,
+ "incomplete_details": null,
+ "status": "completed",
+ "store": true,
+ "metadata": {
+  "system_fingerprint": "fp_f434a5e7933eba9f"
+ },
+ "background": false,
+ "service_tier": "default",
+ "truncation": "disabled",
+ "top_logprobs": 0,
+ "presence_penalty": 0.0,
+ "frequency_penalty": 0.0,
+ "prompt_cache_key": null,
+ "max_tool_calls": null,
+ "safety_identifier": null,
+ "error": null,
+ "instructions": null
+}

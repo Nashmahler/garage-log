@@ -1,0 +1,131 @@
+{
+ "created_at": 1798125957,
+ "completed_at": 1798126003,
+ "id": "e5029c95-67fd-9c2a-99bb-df67922f1460",
+ "max_output_tokens": null,
+ "model": "grok-4.7",
+ "object": "response",
+ "output": [
+  {
+   "id": "rs_e5029c95-67fd-9c2a-99bb-df67922f1460",
+   "summary": [
+    {
+     "text": "I am scanning the search results for completed 1966 Ford Bronco sales with stated sold prices.\n\nI found one completed sale: a 1966 Ford Bronco sold for $215,000 on August 19, 2026, at Bring a Trailer. I am preparing the exact price quote and date for the response.\n\nI found three more completed sales. A 1966 Ford Bronco 289 sold for $52,000 on October 3, 2026. A five-decades-family-owned 1966 Ford Bronco 289 sold for $41,500 on September 27, 2026. A 1966 Ford Bronco half-cab pickup with a three-speed transmission sold for $34,250 on October 9, 2026.\n\nA fifth completed sale was found: a 289-powered 1966 Ford Bronco sold for $31,788 on September 16, 2026, at Hagerty Marketplace.\n\nA sixth sale was found for a 1966 Ford Bronco roadster project. The title lists $8,066, but the body text states $9,000 three times. I am weighing which exact price to include.\n\nThe sixth sale will use the auction body's $9,000 price. The title's $8,066 appears to be a scrape error.\n\nThe sixth sale is dated November 21, 2026, at Bring a Trailer. I am discarding the seventh result because it only lists an average value estimate rather than a completed sale.",
+     "type": "summary_text"
+    }
+   ],
+   "type": "reasoning",
+   "status": "completed",
+   "encrypted_content": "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"
+  },
+  {
+   "content": [
+    {
+     "type": "output_text",
+     "text": "{\"sales\":[{\"result\":1,\"price_usd\":215000,\"date\":\"2026-08-19\",\"venue\":\"Bring a Trailer\",\"quote\":\"sold for $215,000\"},{\"result\":2,\"price_usd\":52000,\"date\":\"2026-10-03\",\"venue\":\"Bring a Trailer\",\"quote\":\"sold for $52,000\"},{\"result\":3,\"price_usd\":41500,\"date\":\"2026-09-27\",\"venue\":\"Bring a Trailer\",\"quote\":\"sold for $41,500\"},{\"result\":4,\"price_usd\":34250,\"date\":\"2026-10-09\",\"venue\":\"Bring a Trailer\",\"quote\":\"sold for $34,250\"},{\"result\":5,\"price_usd\":31788,\"date\":\"2026-09-16\",\"venue\":\"Hagerty Marketplace\",\"quote\":\"Sold for $31,788\"},{\"result\":6,\"price_usd\":9000,\"date\":\"2026-11-21\",\"venue\":\"Bring a Trailer\",\"quote\":\"Sold for **USD $9,000**\"}]}",
+     "logprobs": [],
+     "annotations": []
+    }
+   ],
+   "id": "msg_e5029c95-67fd-9c2a-99bb-df67922f1460",
+   "role": "assistant",
+   "type": "message",
+   "status": "completed"
+  }
+ ],
+ "parallel_tool_calls": true,
+ "previous_response_id": null,
+ "reasoning": {
+  "effort": "high",
+  "summary": "detailed"
+ },
+ "temperature": 0.7,
+ "text": {
+  "format": {
+   "type": "json_schema",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "sales": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "result": {
+         "type": "integer",
+         "description": "number of the search result the sale came from"
+        },
+        "price_usd": {
+         "type": "integer"
+        },
+        "date": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "description": "YYYY-MM-DD sale date if the text gives one"
+        },
+        "venue": {
+         "type": "string"
+        },
+        "quote": {
+         "type": "string",
+         "description": "the exact words from that result that state the price"
+        }
+       },
+       "required": [
+        "result",
+        "price_usd",
+        "date",
+        "venue",
+        "quote"
+       ]
+      }
+     }
+    },
+    "required": [
+     "sales"
+    ]
+   }
+  }
+ },
+ "tool_choice": "auto",
+ "tools": [],
+ "top_p": 0.95,
+ "usage": {
+  "input_tokens": 3347,
+  "input_tokens_details": {
+   "cached_tokens": 1152
+  },
+  "output_tokens": 3099,
+  "output_tokens_details": {
+   "reasoning_tokens": 2853
+  },
+  "total_tokens": 6446,
+  "num_sources_used": 0,
+  "num_server_side_tools_used": 0,
+  "cost_in_usd_ticks": 235600000,
+  "context_details": {
+   "input_tokens": 3347,
+   "output_tokens": 3106
+  }
+ },
+ "user": null,
+ "incomplete_details": null,
+ "status": "completed",
+ "store": true,
+ "metadata": {
+  "system_fingerprint": "fp_f434a5e7933eba9f"
+ },
+ "background": false,
+ "service_tier": "default",
+ "truncation": "disabled",
+ "top_logprobs": 0,
+ "presence_penalty": 0.0,
+ "frequency_penalty": 0.0,
+ "prompt_cache_key": null,
+ "max_tool_calls": null,
+ "safety_identifier": null,
+ "error": null,
+ "instructions": null
+}
