@@ -26,9 +26,9 @@ DATA = ROOT / "data"
 OUT = DATA / "generated"
 CACHE = DATA / "cache"
 
-MARKET_WINDOW_DAYS = 45
+MARKET_WINDOW_DAYS = 182  # about 6 months: collector-car prices move slowly
 PRICE_MIN, PRICE_MAX = 5_000, 50_000_000
-MAX_SALES_PER_CAR = 3
+MAX_SALES_PER_CAR = 5
 MAX_PERPLEXITY_CALLS = 12
 MAX_GROK_CALLS = 20
 
@@ -234,7 +234,7 @@ def verify_sales(results, reading, today):
         elif not is_listing_page(res.get("url")):
             dropped.append(f"result [{idx}] is a results or search page, not one car's listing")
         elif sold is None or not window_start <= sold <= today:
-            dropped.append(f"no sale date in the last {MARKET_WINDOW_DAYS} days ({when})")
+            dropped.append(f"no sale date in the last 6 months ({when})")
         else:
             url = res.get("url", "")
             kept.append({"date": sold.isoformat(), "venue": str(s.get("venue") or host(url))[:60],
@@ -386,7 +386,7 @@ def owner_report(car, checkins, market, today, market_ran=True):
     elif m.get("sales"):
         body += [f"• {s['venue']}, {date.fromisoformat(s['date']):%b %-d}: ${s['price_usd']:,} ({s['source']})" for s in m["sales"]]
     else:
-        body.append("• No verified public sales of your model in the last 45 days.")
+        body.append("• No verified public sales of your model in the last 6 months.")
     body += ["", "— Your storage team"]
     return {"car_id": car["id"], "text": "\n".join(body), "sales": m.get("sales", [])}
 

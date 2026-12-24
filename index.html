@@ -3,383 +3,465 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0e0f12">
-<title>Garage Log · storage updates demo</title>
-<meta name="claude:search" content="A phone-sized demo app for a collector-car storage shop. Staff see which stored cars are due for battery checks, start-ups and washes, log a check-in with a photo, and preview the text update sent to the owner. Owner pickup requests become tasks with a deadline, and each car has a monthly owner report with a market-watch section of recent sales. Dark, iPhone-style interface with an iMessage-like preview.">
+<meta name="theme-color" content="#0a0c0f">
+<title>Garage Log · storage operations console</title>
+<meta name="claude:search" content="A dark operations console for a collector-car storage shop. Staff see every stored car with care meters for battery checks, start-ups and washes, log check-ins with a photo, preview the text sent to the owner, confirm pickup requests read from owner texts, and read monthly owner reports with a market-watch feed of recent verified sales. Works as a desktop dashboard and a phone app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <style>
   :root{
-    --bg:#0e0f12; --card:#17191e; --card2:#1f2229; --line:#2a2e37; --txt:#eef0f3; --dim:#9aa1ad;
-    --gold:#d8b26e; --green:#4cd18b; --amber:#ffb84d; --red:#ff6b6b; --blue:#0a84ff; --bubble:#26282d;
+    --bg:#0a0c0f; --panel:#11141a; --panel2:#171b22; --line:#232832; --line2:#2d3340;
+    --txt:#e8ebf0; --dim:#8a93a1; --faint:#5d6573;
+    --acc:#6e9bff; --acc2:#9db9ff; --ok:#3ecf8e; --warn:#f2b84b; --bad:#ff6b6b; --bubble:#0b84ff;
+    --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
   }
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0;background:#050506;color:var(--txt);font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,sans-serif}
-  .app{max-width:440px;min-height:100vh;margin:0 auto;background:var(--bg);position:relative;padding-bottom:88px}
-  header{padding:calc(20px + env(safe-area-inset-top)) 20px 8px;position:sticky;top:0;background:linear-gradient(var(--bg) 85%,transparent);z-index:5}
-  .brand{display:flex;align-items:center;gap:10px;color:var(--gold);font-weight:700;letter-spacing:.14em;font-size:12px;text-transform:uppercase}
-  .brand i{width:22px;height:22px;border:1.5px solid var(--gold);border-radius:6px;display:grid;place-items:center;font-style:normal;font-size:12px}
-  h1{font-size:28px;margin:10px 0 2px;letter-spacing:-.02em}
-  .sub{color:var(--dim);font-size:14px;margin:0}
-  main{padding:8px 16px}
-  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 16px}
-  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
-  .stat b{display:block;font-size:24px}
-  .stat span{color:var(--dim);font-size:12px}
-  .section{color:var(--dim);font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin:18px 4px 8px}
-  .car{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:10px;display:flex;gap:14px;align-items:center;cursor:pointer;width:100%;text-align:left;color:inherit;font:inherit}
-  .car:active{transform:scale(.99)}
-  .swatch{width:54px;height:54px;border-radius:14px;flex:none;position:relative;overflow:hidden}
-  .swatch::after{content:"";position:absolute;inset:auto 6px 10px 6px;height:14px;border-radius:10px 14px 4px 4px;background:rgba(0,0,0,.35)}
-  .car h3{margin:0;font-size:16px}
-  .car p{margin:2px 0 6px;color:var(--dim);font-size:13px}
-  .chips{display:flex;flex-wrap:wrap;gap:6px}
-  .chip{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;border:1px solid}
-  .chip.over{color:var(--red);border-color:rgba(255,107,107,.45);background:rgba(255,107,107,.08)}
-  .chip.today{color:var(--amber);border-color:rgba(255,184,77,.45);background:rgba(255,184,77,.08)}
-  .chip.ok{color:var(--green);border-color:rgba(76,209,139,.4);background:rgba(76,209,139,.07)}
-  .chip.pick{color:var(--gold);border-color:rgba(216,178,110,.5);background:rgba(216,178,110,.08)}
-  nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:440px;background:rgba(14,15,18,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;padding:8px 8px calc(8px + env(safe-area-inset-bottom));z-index:10}
-  nav button{flex:1;background:none;border:0;color:var(--dim);font-family:inherit;font-weight:600;font-size:13px;line-height:1.2;padding:10px 0;border-radius:12px;position:relative}
-  nav button.on{color:var(--txt);background:var(--card)}
-  nav .dot{position:absolute;top:-2px;right:10px;background:var(--red);color:#fff;font-size:10px;border-radius:999px;padding:1px 6px}
-  .back{background:none;border:0;color:var(--gold);font-family:inherit;font-weight:600;font-size:16px;padding:0;margin-bottom:6px}
-  .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:6px 14px;margin-bottom:12px}
-  .row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
-  .row:last-child{border-bottom:0}
-  .row label{flex:1;font-weight:500}
-  .row small{display:block;color:var(--dim);font-weight:400;font-size:12px}
-  .row input[type=number]{width:74px;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:8px;font:inherit;text-align:right}
-  .toggle{appearance:none;width:50px;height:30px;border-radius:999px;background:var(--card2);border:1px solid var(--line);position:relative;flex:none;cursor:pointer;transition:.2s}
-  .toggle::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#8b919c;transition:.2s}
-  .toggle:checked{background:var(--green);border-color:var(--green)}
-  .toggle:checked::after{left:23px;background:#fff}
-  .photo{display:flex;align-items:center;justify-content:center;gap:10px;border:1.5px dashed var(--line);border-radius:16px;min-height:120px;color:var(--dim);margin-bottom:12px;position:relative;overflow:hidden;cursor:pointer}
-  .photo img{width:100%;display:block}
-  .photo input{position:absolute;inset:0;opacity:0;cursor:pointer}
-  textarea{width:100%;min-height:70px;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:14px;padding:12px;font:inherit;resize:vertical}
-  .btn{width:100%;border:0;border-radius:14px;padding:15px;font-family:inherit;font-weight:700;font-size:16px;margin-top:12px;cursor:pointer}
-  .btn.gold{background:var(--gold);color:#1a1408}
-  .btn.ghost{background:var(--card);color:var(--txt);border:1px solid var(--line)}
-  .btn:disabled{opacity:.4}
-  .phone{background:#000;border-radius:28px;padding:14px 12px 18px;border:1px solid var(--line)}
-  .phone .to{text-align:center;color:var(--dim);font-size:12px;margin-bottom:10px}
-  .phone .to b{display:block;color:var(--txt);font-size:14px}
-  .bubble{max-width:84%;border-radius:20px;padding:10px 14px;margin:6px 0;white-space:pre-line;font-size:15px}
-  .bubble.out{background:var(--blue);color:#fff;margin-left:auto;border-bottom-right-radius:6px}
-  .bubble.in{background:var(--bubble);color:var(--txt);border-bottom-left-radius:6px}
-  .bubble.img{padding:0;overflow:hidden;background:none}
-  .bubble.img img{width:100%;display:block;border-radius:18px}
-  .meta{font-size:11px;color:var(--dim);text-align:right;margin:2px 4px 0}
-  .req{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
-  .req h3{margin:0 0 4px;font-size:16px}
-  .count{font-size:30px;font-weight:700;color:var(--gold);letter-spacing:-.02em}
-  .steps{list-style:none;padding:0;margin:10px 0 0}
-  .steps li{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
-  .steps input{width:20px;height:20px;accent-color:var(--green)}
-  .muted{color:var(--dim);font-size:13px}
-  .toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%) translateY(20px);background:var(--card2);border:1px solid var(--line);padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;transition:.25s;z-index:20;white-space:nowrap}
-  .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
-  .rules{font-size:13px;color:var(--dim);margin:20px 4px 8px}
-  .rules b{color:var(--txt)}
-  .hidden{display:none}
+  *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.45 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+  button{font:inherit;color:inherit}
+  a{color:var(--acc2)}
+  .mono{font-family:var(--mono)}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="app">
-  <header>
-    <div class="brand"><i>G</i>Garage Log</div>
-    <h1 id="title">Today</h1>
-    <p class="sub" id="subtitle"></p>
-  </header>
-  <main id="view"></main>
-  <nav>
-    <button data-tab="today" class="on">Today</button>
-    <button data-tab="cars">All cars</button>
-    <button data-tab="requests">Requests<span class="dot hidden" id="reqdot"></span></button>
-  </nav>
-</div>
+
+<style>
+  .top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:16px;padding:calc(12px + env(safe-area-inset-top)) 20px 12px;
+       background:rgba(10,12,15,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.01em;font-size:16px}
+  .logo i{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-style:normal;font-size:12px;
+          background:linear-gradient(135deg,var(--acc),#4a6fd8);color:#fff}
+  .logo small{display:block;color:var(--dim);font-weight:500;font-size:12px}
+  .status{display:flex;gap:18px;margin-left:auto;align-items:center;color:var(--dim);font-size:12.5px}
+  .status span{display:flex;align-items:center;gap:7px;white-space:nowrap}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(62,207,142,.15)}
+  .dot.warn{background:var(--warn);box-shadow:0 0 0 3px rgba(242,184,75,.15)}
+  .clock{color:var(--txt)}
+  @media (max-width:900px){.status .hide-sm{display:none}.top{padding-left:16px;padding-right:16px}}
+</style>
+<header class="top">
+  <div class="logo"><i>GL</i><div>Garage Log<small>Storage operations</small></div></div>
+  <div class="status">
+    <span class="hide-sm" id="syncline"><span class="dot"></span>Loading…</span>
+    <span class="clock mono" id="clock"></span>
+  </div>
+</header>
+
+<style>
+  .wrap{max-width:1400px;margin:0 auto;padding:18px 20px 110px}
+  .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+  .kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .kpi b{display:block;font-family:var(--mono);font-size:26px;font-weight:600;letter-spacing:-.02em;margin-top:2px}
+  .kpi span{color:var(--dim);font-size:12.5px}
+  .kpi em{font-style:normal;font-size:12px;color:var(--faint)}
+  .grid{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:16px;align-items:start}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .ph{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+  .ph h2{margin:0;font-size:14.5px;font-weight:600}
+  .ph small{color:var(--dim);font-size:12.5px}
+  .side{display:flex;flex-direction:column;gap:16px;position:sticky;top:76px}
+  .sample{color:var(--faint);font-size:12px;margin:14px 2px 0}
+  @media (max-width:1100px){.grid{grid-template-columns:minmax(0,1fr)}.side{position:static}}
+  @media (max-width:700px){.wrap{padding:14px 12px 110px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.kpi b{font-size:22px}}
+</style>
+<main class="wrap">
+  <section class="kpis" id="kpis"></section>
+  <div class="grid">
+    <section class="panel" id="fleet"></section>
+    <aside class="side" id="side"></aside>
+  </div>
+  <p class="sample">Sample shop: owners are fictional and nothing is really sent. Market prices are real public sales, each linked to its source.</p>
+</main>
+
+<style>
+  .row{display:grid;grid-template-columns:44px minmax(0,1.6fr) minmax(0,2.2fr) minmax(0,1fr) 96px;gap:14px;align-items:center;
+       padding:12px 16px;border-bottom:1px solid var(--line);cursor:pointer;width:100%;text-align:left;background:none;border-left:0;border-right:0;border-top:0}
+  .row:last-child{border-bottom:0}
+  .row:hover{background:var(--panel2)}
+  .row.sel{background:#151b26;box-shadow:inset 3px 0 0 var(--acc)}
+  .row.head{cursor:default;color:var(--faint);font-size:11.5px;font-weight:600;padding-top:10px;padding-bottom:10px;background:#0e1116}
+  .row.head:hover{background:#0e1116}
+  .sw{width:40px;height:40px;border-radius:11px;position:relative;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.06) inset}
+  .sw::after{content:"";position:absolute;inset:auto 5px 8px 5px;height:10px;border-radius:8px 12px 3px 3px;background:rgba(0,0,0,.35)}
+  .car b{display:block;font-weight:600;font-size:14.5px}
+  .car span{color:var(--dim);font-size:12.5px}
+  .meters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .meter small{display:flex;justify-content:space-between;color:var(--dim);font-size:11px;margin-bottom:5px}
+  .meter small i{font-style:normal;font-family:var(--mono)}
+  .bar{height:6px;border-radius:6px;background:#222833;overflow:hidden}
+  .bar div{height:100%;border-radius:6px}
+  .mkt{font-family:var(--mono);font-size:13px}
+  .mkt small{display:block;font-family:Inter,sans-serif;color:var(--faint);font-size:11.5px}
+  .pill{justify-self:end;font-size:11.5px;font-weight:600;padding:4px 9px;border-radius:999px;border:1px solid;white-space:nowrap}
+  .pill.bad{color:var(--bad);border-color:rgba(255,107,107,.4);background:rgba(255,107,107,.08)}
+  .pill.warn{color:var(--warn);border-color:rgba(242,184,75,.4);background:rgba(242,184,75,.08)}
+  .pill.ok{color:var(--ok);border-color:rgba(62,207,142,.35);background:rgba(62,207,142,.07)}
+  .pill.acc{color:var(--acc2);border-color:rgba(110,155,255,.4);background:rgba(110,155,255,.08)}
+  @media (max-width:900px){
+    .row{grid-template-columns:40px minmax(0,1fr) auto;row-gap:10px}
+    .row .meters{grid-column:1/-1}.row .mkt{display:none}.row.head{display:none}
+    .row .pill{grid-row:1;grid-column:3}#fleet .ph small{display:none}
+  }
+</style>
+
+<style>
+  .feed{list-style:none;margin:0;padding:6px 0}
+  .feed li{display:flex;gap:12px;padding:10px 16px;align-items:flex-start}
+  .feed li+li{border-top:1px solid var(--line)}
+  .ic{width:30px;height:30px;border-radius:9px;flex:none;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--panel2);border:1px solid var(--line2)}
+  .feed b{font-weight:600;font-size:13.5px}
+  .feed p{margin:2px 0 0;color:var(--dim);font-size:12.5px}
+  .feed .mono{color:var(--txt)}
+  .empty{color:var(--dim);font-size:13px;padding:14px 16px;margin:0}
+  .btn{border:0;border-radius:11px;padding:11px 14px;font-weight:600;font-size:14px;cursor:pointer;min-height:44px}
+  .btn.pri{background:var(--acc);color:#0a1020}
+  .btn.ghost{background:var(--panel2);border:1px solid var(--line2)}
+  .btn.sm{padding:7px 12px;font-size:12.5px;border-radius:9px;min-height:36px}
+  .btn.full{width:100%}
+  .btn:disabled{opacity:.45;cursor:default}
+  .btn:focus-visible,.row:focus-visible,.tab:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
+  .tabs{display:flex;gap:4px;padding:4px;background:#0e1116;border:1px solid var(--line);border-radius:11px}
+  .tab{flex:1;border:0;background:none;color:var(--dim);font-weight:600;font-size:13px;padding:9px 6px;border-radius:8px;cursor:pointer}
+  .tab.on{background:var(--panel2);color:var(--txt)}
+  .body{padding:14px 16px}
+  .check{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+  .check:last-of-type{border-bottom:0}
+  .check label{flex:1;font-weight:500;font-size:14px}
+  .check small{display:block;color:var(--dim);font-weight:400;font-size:12px}
+  .check input[type=number]{width:72px;background:#0e1116;border:1px solid var(--line2);color:var(--txt);border-radius:9px;padding:8px;font:500 16px var(--mono);text-align:right}
+  .tg{appearance:none;width:44px;height:26px;border-radius:999px;background:#232832;position:relative;flex:none;cursor:pointer;transition:.2s}
+  .tg::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#7d8696;transition:.2s}
+  .tg:checked{background:var(--ok)}.tg:checked::after{left:21px;background:#fff}
+  .photo{display:flex;align-items:center;justify-content:center;border:1.5px dashed var(--line2);border-radius:12px;min-height:96px;color:var(--dim);
+         margin:12px 0;position:relative;overflow:hidden;cursor:pointer;font-size:13.5px}
+  .photo img{width:100%;display:block}
+  .photo input{position:absolute;inset:0;opacity:0;cursor:pointer}
+  textarea{width:100%;min-height:64px;background:#0e1116;border:1px solid var(--line2);color:var(--txt);border-radius:11px;padding:10px 12px;font:inherit;font-size:16px;resize:vertical}
+  .phone{background:#000;border:1px solid var(--line2);border-radius:22px;padding:14px 12px 12px;margin-bottom:12px}
+  .phone .to{text-align:center;color:var(--dim);font-size:11.5px;margin-bottom:8px}
+  .phone .to b{display:block;color:var(--txt);font-size:13px}
+  .bub{max-width:88%;border-radius:18px;padding:9px 13px;margin:6px 0;white-space:pre-line;font-size:14px}
+  .bub.out{background:var(--bubble);color:#fff;margin-left:auto;border-bottom-right-radius:5px}
+  .bub.in{background:#26282d;border-bottom-left-radius:5px}
+  .bub.img{padding:0;overflow:hidden;background:none}.bub.img img{width:100%;display:block;border-radius:16px}
+  .meta{font-size:11px;color:var(--dim);text-align:right;margin:2px 4px 0}
+  .sale{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit}
+  .sale b{font-family:var(--mono);font-weight:600}
+  .sale small{display:block;color:var(--dim);font-size:12px}
+  .sale > small{white-space:nowrap}
+  .sale q{display:block;color:var(--faint);font-size:12px;margin-top:3px}
+  .how{color:var(--dim);font-size:12.5px;margin:12px 0 0}
+  .how b{color:var(--txt)}
+  .steps{list-style:none;padding:0;margin:8px 0 0}
+  .steps li{display:flex;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:13.5px}
+  .steps input{width:18px;height:18px;accent-color:var(--ok)}
+  .count{font-family:var(--mono);font-size:22px;font-weight:600;color:var(--acc2)}
+  .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(16px);background:var(--panel2);border:1px solid var(--line2);
+         padding:10px 16px;border-radius:999px;font-size:13.5px;opacity:0;transition:.25s;z-index:40;white-space:nowrap;pointer-events:none}
+  .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+  nav.mob{display:none}
+  @media (max-width:1100px){
+    nav.mob{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(10,12,15,.95);backdrop-filter:blur(14px);
+            border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+    nav.mob button{flex:1;background:none;border:0;color:var(--dim);font-weight:600;font-size:12.5px;padding:10px 0;border-radius:10px;position:relative;min-height:44px}
+    nav.mob button.on{color:var(--txt);background:var(--panel)}
+    nav.mob .n{margin-left:6px;background:var(--bad);color:#fff;font-size:10px;border-radius:999px;padding:1px 6px;vertical-align:1px}
+    body[data-m="fleet"] .side,body[data-m="side"] #fleet,body[data-m="side"] .kpis{display:none}
+  }
+</style>
+<nav class="mob" id="mob">
+  <button data-mob="fleet" class="on">Fleet</button>
+  <button data-mob="side" id="mobside">Requests &amp; market</button>
+</nav>
 <div class="toast" id="toast"></div>
 
 <script>
-/* Garage Log: a demo of storage updates for a collector-car shop.
-   Sample data only: owners are fictional, nothing is really sent. Every due date is computed in code
-   from simple rules, so the "Today" list is the same logic a real version would run. */
+{
+/* Garage Log: a storage operations console for a collector-car shop.
+   Due dates come from the care rules below, computed in code. Monthly reports, market watch and
+   Grok-read owner texts come from data/generated/ (written by the monthly job, see README). */
 
 const DAY = 86400000;
 const today = new Date(); today.setHours(0, 0, 0, 0);
 const ago = n => new Date(today.getTime() - n * DAY);
 const ahead = n => new Date(today.getTime() + n * DAY);
+const RULES = { battery: { label: "Battery", every: 14 }, start: { label: "Start & run", every: 30 }, wash: { label: "Wash", every: 30 } };
+const PAPERWORK_WARN = 30;
+const STEPS = ["Charge battery to full", "Set tire pressure to spec", "Wash and wipe down", "Pull to the front 30 min before"];
 
-// The shop's care rules (a real version would let the shop edit these).
-const RULES = {
-  battery: { label: "Battery check", every: 14 },
-  start:   { label: "Start and run", every: 30 },
-  wash:    { label: "Maintenance wash", every: 30 },
-};
-const PAPERWORK_WARN = 30; // warn this many days before registration or insurance expires
+let cars = [], reports = {}, market = {}, marketAt = null, aiTasks = [], checkins = [];
+let selected = null, mode = "checkin", photoUrl = null, sideTab = "requests", preview = null;
+const activity = [], requests = [];
 
-// Cars come from data/cars.json ("days ago" and "days until" so the demo always looks current).
-let cars = [];
-const fromJson = c => ({ ...c, last: Object.fromEntries(Object.entries(c.last).map(([k, d]) => [k, ago(d)])),
-                         reg: ahead(c.reg), ins: ahead(c.ins) });
-let reports = {}, marketRan = false, aiTasks = [], generatedAt = null;
-
-const requests = [
-  { id: 1, carId: 1, from: "James R.", text: "Hey, can you have the GT3 ready Friday at 9am? Heading up to the mountains.",
-    due: nextWeekday(5, 9), steps: ["Charge battery to full", "Set tire pressure to spec", "Wash and wipe down", "Check fluids", "Pull to the front 30 min before"], done: [] },
-];
-
-function nextWeekday(dow, hour) { // next Friday (5) at 9am, at least a day out
-  const d = new Date(today); d.setDate(d.getDate() + ((dow - d.getDay() + 7) % 7 || 7)); d.setHours(hour, 0, 0, 0); return d;
-}
-const daysBetween = (a, b) => Math.round((a - b) / DAY);
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const days = (a, b) => Math.round((a - b) / DAY);
 const fmt = d => d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+const dayOf = iso => new Date(iso + "T12:00");
+const money = n => "$" + Number(n).toLocaleString("en-US");
 const name = c => `${c.year} ${c.model}`;
 const first = c => c.owner.split(" ")[0];
+const shade = hex => { const n = parseInt(hex.slice(1), 16), f = v => Math.round(v * .5); return `rgb(${f(n >> 16)},${f((n >> 8) & 255)},${f(n & 255)})`; };
+const swatch = c => `<div class="sw" style="background:linear-gradient(135deg,${c.hex},${shade(c.hex)})"></div>`;
+const modelKey = c => `${c.year} ${c.model}`;
+const clean = s => String(s || "").replace(/\*\*/g, "");
+function nextWeekday(dow, hour) { const d = new Date(today); d.setDate(d.getDate() + ((dow - d.getDay() + 7) % 7 || 7)); d.setHours(hour, 0, 0, 0); return d; }
 
-// Everything due for one car, computed from the rules above.
-function dueItems(car) {
-  const items = [];
-  for (const [key, rule] of Object.entries(RULES)) {
-    const next = new Date(car.last[key].getTime() + rule.every * DAY);
-    const left = daysBetween(next, today);
-    if (left < 0) items.push({ key, label: rule.label, kind: "over", text: `${rule.label} · ${-left}d overdue` });
-    else if (left === 0) items.push({ key, label: rule.label, kind: "today", text: `${rule.label} · today` });
-  }
-  for (const [key, label] of [["reg", "Registration"], ["ins", "Insurance"]]) {
-    const left = daysBetween(car[key], today);
-    if (left <= PAPERWORK_WARN) items.push({ key, label, kind: left <= 14 ? "over" : "today", text: `${label} expires ${fmt(car[key])}` });
-  }
-  return items;
+// ---------- care rules (all in code) ----------
+function careState(c) {
+  return Object.entries(RULES).map(([k, r]) => {
+    const since = days(today, c.last[k]), left = r.every - since;
+    return { k, label: r.label, since, every: r.every, left, kind: left < 0 ? "bad" : left === 0 ? "warn" : "ok" };
+  });
 }
-const openRequests = () => requests.filter(r => r.done.length < r.steps.length);
+function paperwork(c) {
+  return [["reg", "Registration"], ["ins", "Insurance"]].map(([k, l]) => ({ k, label: l, left: days(c[k], today), on: c[k] }))
+    .filter(p => p.left <= PAPERWORK_WARN);
+}
+const overdue = c => careState(c).filter(s => s.kind === "bad").length + paperwork(c).filter(p => p.left <= 14).length;
+const openRequests = () => requests.filter(r => !r.told);
+const latestSale = c => ((market[modelKey(c)] || {}).sales || [])[0];
+const pendingAi = () => aiTasks.filter(t => t.status !== "not_a_request" && !t.done);
 
-// ---------- views ----------
-const $ = s => document.querySelector(s);
-const view = $("#view");
-let tab = "today";
-
-function setHeader(title, sub) { $("#title").textContent = title; $("#subtitle").textContent = sub || ""; }
-function swatch(c) { return `<div class="swatch" style="background:linear-gradient(135deg,${c.hex},${shade(c.hex)})"></div>`; }
-function shade(hex) { const n = parseInt(hex.slice(1), 16); const f = v => Math.max(0, Math.round(v * .55));
-  return `rgb(${f(n >> 16)},${f((n >> 8) & 255)},${f(n & 255)})`; }
-
-function carCard(c, items) {
-  const req = openRequests().find(r => r.carId === c.id);
-  const chips = (items.length ? items.map(i => `<span class="chip ${i.kind}">${i.text}</span>`).join("")
-                              : `<span class="chip ok">All care up to date</span>`)
-              + (req ? `<span class="chip pick">Owner pickup ${req.due.toLocaleDateString("en-US",{weekday:"short"})}</span>` : "");
-  return `<button class="car" data-car="${c.id}">${swatch(c)}<div>
-    <h3>${name(c)}</h3><p>${c.color} · Bay ${c.bay} · ${c.owner}</p><div class="chips">${chips}</div></div></button>`;
+// ---------- KPIs ----------
+function renderKpis() {
+  const od = cars.reduce((n, c) => n + overdue(c), 0);
+  const valued = cars.map(latestSale).filter(Boolean);
+  const total = valued.reduce((n, s) => n + s.price_usd, 0);
+  const waiting = pendingAi().filter(t => t.status === "proposed").length;
+  $("#kpis").innerHTML = `
+    <div class="kpi"><span>Cars in storage</span><b>${cars.length}</b><em>${new Set(cars.map(c => c.owner)).size} owners</em></div>
+    <div class="kpi"><span>Care tasks overdue</span><b style="color:${od ? "var(--bad)" : "var(--ok)"}">${od}</b><em>battery · start · wash · paperwork</em></div>
+    <div class="kpi"><span>Pickups &amp; requests</span><b style="color:var(--acc2)">${openRequests().length + waiting}</b><em>${waiting} waiting to confirm</em></div>
+    <div class="kpi"><span>Market value tracked</span><b>${valued.length ? (total >= 1e6 ? "$" + (total / 1e6).toFixed(2) + "M" : money(total)) : "—"}</b><em>${valued.length} of ${cars.length} cars have a verified recent sale</em></div>`;
 }
 
-function renderToday() {
-  const withItems = cars.map(c => [c, dueItems(c)]).filter(([, i]) => i.length)
-    .sort((a, b) => b[1].filter(i => i.kind === "over").length - a[1].filter(i => i.kind === "over").length);
-  const overdue = withItems.reduce((n, [, i]) => n + i.filter(x => x.kind === "over").length, 0);
-  setHeader("Today", today.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" }));
-  view.innerHTML = `
-    <div class="stats">
-      <div class="stat"><b>${cars.length}</b><span>cars stored</span></div>
-      <div class="stat"><b style="color:var(--red)">${overdue}</b><span>overdue</span></div>
-      <div class="stat"><b style="color:var(--gold)">${openRequests().length}</b><span>pickups</span></div>
-    </div>
-    <div class="section">Needs attention</div>
-    ${withItems.map(([c, i]) => carCard(c, i)).join("") || `<p class="muted">Everything is up to date.</p>`}
-    <p class="rules"><b>How "due" is worked out:</b> battery check every ${RULES.battery.every} days, start and run every ${RULES.start.every},
-    a wash every ${RULES.wash.every}, and a warning ${PAPERWORK_WARN} days before registration or insurance runs out. Computed in code, not guessed.</p>`;
+// ---------- fleet table ----------
+function meter(s) {
+  const pct = Math.max(4, Math.min(100, (s.since / s.every) * 100));
+  const col = s.kind === "bad" ? "var(--bad)" : s.kind === "warn" || pct > 75 ? "var(--warn)" : "var(--ok)";
+  return `<div class="meter"><small>${s.label}<i>${s.since}/${s.every}d</i></small><div class="bar"><div style="width:${pct}%;background:${col}"></div></div></div>`;
+}
+function statusPill(c) {
+  const od = overdue(c), req = openRequests().find(r => r.carId === c.id);
+  if (req) return `<span class="pill acc">Pickup ${req.due.toLocaleDateString("en-US", { weekday: "short" })}</span>`;
+  if (od) return `<span class="pill bad">${od} overdue</span>`;
+  if (careState(c).some(s => s.kind === "warn") || paperwork(c).length) return `<span class="pill warn">Due soon</span>`;
+  return `<span class="pill ok">Up to date</span>`;
+}
+function renderFleet() {
+  const sorted = [...cars].sort((a, b) => overdue(b) - overdue(a) || a.bay.localeCompare(b.bay));
+  $("#fleet").innerHTML = `
+    <div class="ph"><h2>Fleet</h2><small>Meters fill as each care task comes due · select a car to log a check-in</small></div>
+    <div class="row head"><span></span><span>Car · owner · bay</span><span>Care schedule</span><span>Latest verified sale</span><span style="text-align:right">Status</span></div>
+    ${sorted.map(c => {
+      const s = latestSale(c), pw = paperwork(c);
+      return `<button class="row ${selected === c.id ? "sel" : ""}" data-car="${c.id}">
+        ${swatch(c)}
+        <div class="car"><b>${esc(name(c))}</b><span>${esc(c.color)} · ${esc(c.owner)} · Bay ${esc(c.bay)}${pw.length ? ` · <span style="color:var(--warn)">${pw.map(p => p.label + " " + fmt(p.on)).join(", ")}</span>` : ""}</span></div>
+        <div class="meters">${careState(c).map(meter).join("")}</div>
+        <div class="mkt">${s ? money(s.price_usd) + `<small>${esc(s.source)} · ${fmt(dayOf(s.date))}</small>` : `<small>No recent sale</small>`}</div>
+        ${statusPill(c)}
+      </button>`;
+    }).join("")}`;
 }
 
-function renderCars() {
-  setHeader("All cars", `${cars.length} in storage`);
-  view.innerHTML = cars.map(c => carCard(c, dueItems(c))).join("");
+// ---------- side: overview tabs ----------
+function renderSide() {
+  const n = openRequests().length + pendingAi().filter(t => t.status === "proposed").length;
+  $("#mobside").innerHTML = selected ? "Car details" : `Requests &amp; market${n ? `<span class="n">${n}</span>` : ""}`;
+  if (selected) return renderDetail(cars.find(c => c.id === selected));
+  $("#side").innerHTML = `
+    <section class="panel">
+      <div class="body" style="padding-bottom:10px"><div class="tabs">
+        ${[["requests", "Requests"], ["market", "Market watch"], ["log", "Activity"]].map(([k, l]) => `<button class="tab ${sideTab === k ? "on" : ""}" data-tab="${k}">${l}</button>`).join("")}
+      </div></div>
+      ${sideTab === "requests" ? requestsHtml() : sideTab === "market" ? marketHtml() : logHtml()}
+    </section>`;
 }
 
-function aiSection() {
-  if (!aiTasks.length) return `<div class="section">Owner texts read by Grok</div>
-    <p class="muted">Not run yet. The monthly job reads new owner texts with Grok once the API key is set.</p>`;
-  const rows = aiTasks.filter(t => t.status !== "not_a_request" && !t.done).map(t => {
-    const c = cars.find(x => x.id === t.car_id);
-    const when = t.due ? new Date(t.due) : null;
-    return `<div class="req">
-      <div class="muted">${esc(t.owner)} texted</div>
-      <div class="bubble in" style="max-width:100%">${esc(t.text)}</div>
+function requestsHtml() {
+  const ai = pendingAi().map(t => {
+    const c = cars.find(x => x.id === t.car_id), when = t.due ? new Date(t.due) : null;
+    return `<li><div class="ic" style="color:var(--acc2)">AI</div><div style="flex:1">
+      <b>${esc(t.owner)} texted</b><div class="bub in" style="max-width:100%">${esc(t.text)}</div>
       ${t.status === "proposed"
-        ? `<h3 style="margin-top:12px">${c ? name(c) : "Car"} · ${when.toLocaleDateString("en-US",{weekday:"long",month:"short",day:"numeric"})} ${when.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})}</h3>
-           <p class="muted">Grok's reading, checked in code: their car, a real time, in the future.</p>
-           <button class="btn gold" data-confirm="${esc(t.text_id)}">Confirm task</button>`
-        : `<p class="muted" style="margin-top:10px"><span class="chip today">Needs a person</span> ${esc(t.reason || "")}</p>`}
-    </div>`;
+        ? `<p>Grok read: <span class="mono">${c ? esc(name(c)) : "car"} · ${when.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })} ${when.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}</span><br>Checked in code: their car, a real time, in the future.</p>
+           <button class="btn pri sm" data-confirm="${esc(t.text_id)}" style="margin-top:8px">Confirm pickup</button>`
+        : `<p><span class="pill warn" style="display:inline-block">Needs a person</span> ${esc(t.reason || "")}</p>`}
+    </div></li>`;
+  }).join("");
+  const pick = openRequests().map(r => {
+    const c = cars.find(x => x.id === r.carId), hrs = Math.max(0, Math.round((r.due - new Date()) / 3600000));
+    const left = hrs >= 48 ? `${Math.floor(hrs / 24)}d ${hrs % 24}h` : `${hrs}h`;
+    const done = r.done.length === r.steps.length;
+    return `<li><div class="ic" style="color:var(--ok)">↗</div><div style="flex:1">
+      <b>${esc(name(c))}</b><p>${esc(r.from)} · ready ${r.due.toLocaleDateString("en-US", { weekday: "short" })} ${r.due.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })}</p>
+      <div class="count">${done ? "Ready ✓" : left + " left"}</div>
+      <ul class="steps">${r.steps.map((s, i) => `<li><input type="checkbox" data-req="${r.id}" data-step="${i}" ${r.done.includes(i) ? "checked" : ""} aria-label="${esc(s)}"> ${esc(s)}</li>`).join("")}</ul>
+      ${done ? `<button class="btn pri sm" data-tell="${r.id}" style="margin-top:8px">Text ${esc(r.from.split(" ")[0])} it's ready</button>` : ""}
+    </div></li>`;
   }).join("");
   const skipped = aiTasks.filter(t => t.status === "not_a_request").length;
-  return `<div class="section">Owner texts read by Grok</div>${rows || `<p class="muted">Nothing new to confirm.</p>`}
-    ${skipped ? `<p class="muted">${skipped} text${skipped > 1 ? "s weren't" : " wasn't a"} pickup request${skipped > 1 ? "s" : ""} and were left alone.</p>` : ""}
-    <div class="section">Pickups</div>`;
-}
-
-function renderRequests() {
-  setHeader("Owner requests", "Texts from owners become tasks with a deadline");
-  const list = requests.map(r => {
-    const c = cars.find(x => x.id === r.carId);
-    const hrs = Math.max(0, Math.round((r.due - new Date()) / 3600000));
-    const left = hrs >= 48 ? `${Math.floor(hrs / 24)} days` : `${hrs} hours`;
-    return `<div class="req">
-      <div class="muted">${r.from} texted</div>
-      <div class="bubble in" style="max-width:100%">${r.text}</div>
-      <h3 style="margin-top:12px">${name(c)} · ready ${r.due.toLocaleDateString("en-US",{weekday:"long"})} ${r.due.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"})}</h3>
-      <div class="count">${r.done.length === r.steps.length ? "Ready ✓" : left + " left"}</div>
-      <ul class="steps">${r.steps.map((s, i) => `<li><input type="checkbox" data-req="${r.id}" data-step="${i}" ${r.done.includes(i) ? "checked" : ""}> ${s}</li>`).join("")}</ul>
-      ${r.done.length === r.steps.length && !r.told ? `<button class="btn gold" data-tell="${r.id}">Text ${r.from.split(" ")[0]} it's ready</button>` : ""}
-      ${r.told ? `<p class="muted" style="margin-top:10px">✓ Texted ${r.from.split(" ")[0]}: "Your ${c.model} is ready and waiting up front."</p>` : ""}
+  return `${ai || pick ? `<ul class="feed">${ai}${pick}</ul>` : `<p class="empty">No open requests.</p>`}
+    <div class="body" style="padding-top:4px">
+      ${skipped ? `<p class="how" style="margin:0 0 10px">${skipped} owner text${skipped > 1 ? "s weren't requests and were" : " wasn't a request and was"} left alone.</p>` : ""}
+      <button class="btn ghost full" data-sim>Simulate a new pickup request</button>
     </div>`;
-  }).join("");
-  view.innerHTML = aiSection() + list + `<button class="btn ghost" id="newreq">Simulate a new owner text</button>`;
 }
 
-// ---------- check-in and the owner text ----------
-let photoUrl = null;
+function marketHtml() {
+  const all = Object.entries(market).flatMap(([k, v]) => (v.sales || []).map(s => ({ ...s, model: k })))
+    .sort((a, b) => b.date.localeCompare(a.date));
+  const failed = Object.values(market).some(v => v.failed);
+  return `${all.length ? `<ul class="feed">${all.map(s => `<li><div class="ic mono" style="color:var(--ok)">$</div><div style="flex:1">
+      <b>${esc(s.model)}</b><p><span class="mono">${money(s.price_usd)}</span> · ${esc(s.venue)} · ${fmt(dayOf(s.date))}</p>
+      <p style="color:var(--faint)">"${esc(clean(s.quote))}" · <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.source)}</a></p></div></li>`).join("")}</ul>`
+    : `<p class="empty">${marketAt ? "No verified sales this month." : "Market watch hasn't run yet."}</p>`}
+    <div class="body" style="padding-top:0"><p class="how">${failed ? "Some checks failed this run and will retry next month. " : ""}<b>How it works:</b> Perplexity searches auction sites, Grok quotes the words that state each price, and a sale only counts if that quote appears word for word in the search result, the price is in the quote, and it sold in the last 6 months.</p></div>`;
+}
 
-function renderCheckin(c) {
-  photoUrl = null;
-  setHeader(name(c), `${c.color} · Bay ${c.bay} · owner ${c.owner}`);
-  const due = dueItems(c).map(i => i.key);
-  const row = (key, label, small, extra = "") => `<div class="row"><label for="t-${key}">${label}<small>${small}</small></label>${extra}
-    <input class="toggle" type="checkbox" id="t-${key}" ${due.includes(key) ? "checked" : ""}></div>`;
-  view.innerHTML = `
-    <button class="back" data-back>‹ Back</button>
-    <div class="section">What did you do today?</div>
-    <div class="panel">
+function logHtml() {
+  const seeded = checkins.map(e => {
+    const c = cars.find(x => x.id === e.car_id);
+    return c && { at: ago(e.days_ago), car: name(c), text: `${RULES[e.task].label}${e.volts ? " · " + e.volts + "V" : ""}${e.minutes ? " · " + e.minutes + " min" : ""}${e.photo ? " · photo" : ""}` };
+  }).filter(Boolean);
+  const rows = [...activity, ...seeded].sort((a, b) => b.at - a.at).slice(0, 14);
+  return rows.length ? `<ul class="feed">${rows.map(r => `<li><div class="ic mono" style="font-size:10.5px;color:var(--dim)">${r.at.getMonth() + 1}/${r.at.getDate()}</div>
+    <div><b>${esc(r.car)}</b><p>${esc(r.text)}</p></div></li>`).join("")}</ul>` : `<p class="empty">No activity yet.</p>`;
+}
+
+// ---------- side: one car ----------
+function renderDetail(c) {
+  const head = `<div class="ph"><div style="display:flex;gap:12px;align-items:center">${swatch(c)}<div class="car"><b>${esc(name(c))}</b><span>${esc(c.owner)} · Bay ${esc(c.bay)}</span></div></div>
+    <button class="btn ghost sm" data-close>Close</button></div>
+    <div class="body" style="padding-bottom:0"><div class="tabs">
+      ${[["checkin", "Check-in"], ["report", "Monthly report"]].map(([k, l]) => `<button class="tab ${mode === k || (mode === "preview" && k === "checkin") ? "on" : ""}" data-mode="${k}">${l}</button>`).join("")}
+    </div></div>`;
+  let body = "";
+  if (mode === "checkin") {
+    const due = careState(c).filter(s => s.kind !== "ok").map(s => s.k);
+    const row = (k, label, small, extra = "") => `<div class="check"><label for="t-${k}">${label}<small>${small}</small></label>${extra}<input class="tg" type="checkbox" id="t-${k}" ${due.includes(k) ? "checked" : ""}></div>`;
+    body = `<div class="body">
       ${row("battery", "Battery tended", `last ${fmt(c.last.battery)}`, `<input type="number" id="volts" value="12.7" step="0.1" aria-label="Battery volts">`)}
       ${row("start", "Started and ran", `last ${fmt(c.last.start)}`, `<input type="number" id="mins" value="15" aria-label="Minutes run">`)}
       ${row("tires", "Tire pressure set", "to factory spec")}
       ${row("wash", "Maintenance wash", `last ${fmt(c.last.wash)}`)}
       ${row("moved", "Moved / rotated", "to prevent flat spots")}
-    </div>
-    <label class="photo" id="photobox">📷 Add a photo of the car<input type="file" accept="image/*" capture="environment" id="photo"></label>
-    <textarea id="note" placeholder="Note for the owner (optional)"></textarea>
-    <button class="btn gold" id="preview">Preview text to ${first(c)}</button>
-    <button class="btn ghost" data-report="${c.id}">Monthly report + market watch</button>`;
-  $("#photo").addEventListener("change", e => {
-    const f = e.target.files[0]; if (!f) return;
-    photoUrl = URL.createObjectURL(f);
-    $("#photobox").innerHTML = `<img src="${photoUrl}" alt="Photo of the car">`;
-  });
-  $("#preview").onclick = () => renderText(c);
+      <label class="photo" id="photobox">📷 Add a photo<input type="file" accept="image/*" capture="environment" id="photo"></label>
+      <textarea id="note" placeholder="Note for the owner (optional)"></textarea>
+      <button class="btn pri full" id="preview" style="margin-top:10px">Preview text to ${esc(first(c))}</button></div>`;
+  } else if (mode === "preview") {
+    body = `<div class="body"><div class="phone"><div class="to">To<b>${esc(c.owner)}</b></div>
+      ${preview.photo ? `<div class="bub out img"><img src="${preview.photo}" alt="Photo of the car"></div>` : ""}
+      <div class="bub out">${esc(preview.text)}</div><div class="meta" id="pstatus">Not sent</div></div>
+      <button class="btn pri full" id="send">Send to ${esc(first(c))}</button>
+      <button class="btn ghost full" data-mode="checkin" style="margin-top:8px">Edit</button>
+      <p class="how">Demo: nothing is really sent. A real version texts from the shop's number and logs every update to the car's history.</p></div>`;
+  } else {
+    const r = reports[c.id], sales = (r && r.sales) || [];
+    body = `<div class="body"><div class="phone"><div class="to">To<b>${esc(c.owner)} · on the 1st</b></div>
+      <div class="bub out">${r ? esc(clean(r.text)) : "Report not generated yet."}</div>
+      <div class="meta">${marketAt ? "Generated " + fmt(new Date(marketAt)) : ""}</div></div>
+      ${sales.length ? sales.map(s => `<a class="sale" href="${esc(s.url)}" target="_blank" rel="noopener"><div><b>${money(s.price_usd)}</b><small>${esc(s.venue)} · ${fmt(dayOf(s.date))}</small>
+        <q>${esc(clean(s.quote))}</q></div><small>${esc(s.source)} ↗</small></a>`).join("")
+        : `<p class="how">No sales passed the checks this month, so the report says so instead of guessing.</p>`}
+      <p class="how"><b>Care lines</b> are counted in code from the check-in log. <b>Market watch</b> only includes sales quoted word for word from a search result.</p></div>`;
+  }
+  $("#side").innerHTML = `<section class="panel">${head}${body}</section>`;
+  if (mode === "checkin") {
+    $("#photo").addEventListener("change", e => { const f = e.target.files[0]; if (!f) return; photoUrl = URL.createObjectURL(f); $("#photobox").innerHTML = `<img src="${photoUrl}" alt="Photo of the car">`; });
+    $("#preview").onclick = () => makePreview(c);
+  }
+  if (mode === "preview") $("#send").onclick = () => send(c);
 }
 
-function composeText(c) {
-  const lines = [];
-  if ($("#t-start").checked) lines.push(`✓ Started and ran for ${$("#mins").value || 15} min`);
-  if ($("#t-battery").checked) lines.push(`✓ Battery tended, ${$("#volts").value || "12.7"}V`);
-  if ($("#t-tires").checked) lines.push("✓ Tires set to spec");
-  if ($("#t-wash").checked) lines.push("✓ Maintenance wash");
-  if ($("#t-moved").checked) lines.push("✓ Moved to prevent flat spots");
-  const next = new Date(today.getTime() + RULES.battery.every * DAY);
+function makePreview(c) {
+  const on = k => $("#t-" + k).checked, lines = [];
+  if (on("start")) lines.push(`✓ Started and ran for ${$("#mins").value || 15} min`);
+  if (on("battery")) lines.push(`✓ Battery tended, ${$("#volts").value || "12.7"}V`);
+  if (on("tires")) lines.push("✓ Tires set to spec");
+  if (on("wash")) lines.push("✓ Maintenance wash");
+  if (on("moved")) lines.push("✓ Moved to prevent flat spots");
+  if (!lines.length) return toast("Pick at least one thing you did");
   const note = $("#note").value.trim();
-  return { lines, text: `Hi ${first(c)}, quick update on your ${c.model}:\n\n${lines.join("\n")}${note ? `\n\n${note}` : ""}\n\nNext check: ${fmt(next)}. Reply anytime if you'd like the car ready.\n— Your storage team` };
+  preview = { photo: photoUrl, checked: Object.fromEntries(["battery", "start", "wash"].map(k => [k, on(k)])), lines,
+    text: `Hi ${first(c)}, quick update on your ${c.model}:\n\n${lines.join("\n")}${note ? "\n\n" + note : ""}\n\nNext check: ${fmt(ahead(RULES.battery.every))}. Reply anytime if you'd like the car ready.\n— Your storage team` };
+  mode = "preview"; renderDetail(c);
+}
+function send(c) {
+  for (const [k, v] of Object.entries(preview.checked)) if (v) c.last[k] = new Date(today);
+  activity.unshift({ at: new Date(), car: name(c), text: `Update texted to ${c.owner}: ${preview.lines.map(l => l.replace("✓ ", "")).join(", ")}` });
+  $("#pstatus").textContent = "Delivered"; $("#send").disabled = true; $("#send").textContent = "Sent ✓";
+  toast(`Update sent to ${first(c)}`);
+  setTimeout(() => { mode = "checkin"; renderAll(); }, 900);
 }
 
-function renderText(c) {
-  const { lines, text } = composeText(c);
-  if (!lines.length) { toast("Pick at least one thing you did"); return; }
-  const checked = Object.fromEntries(["battery", "start", "wash"].map(k => [k, $("#t-" + k).checked]));
-  const snapshot = { text, photo: photoUrl, checked };
-  setHeader("Preview", `What ${c.owner} will see`);
-  view.innerHTML = `
-    <button class="back" data-car="${c.id}">‹ Edit</button>
-    <div class="phone">
-      <div class="to">To<b>${c.owner} · owner</b></div>
-      ${snapshot.photo ? `<div class="bubble out img"><img src="${snapshot.photo}" alt="Photo of the car"></div>` : ""}
-      <div class="bubble out">${escapeHtml(text)}</div>
-      <div class="meta" id="status">Not sent</div>
-    </div>
-    <button class="btn gold" id="send">Send to ${first(c)}</button>
-    <p class="muted" style="margin-top:10px">Demo: nothing is really sent. A real version would text from the shop's number and log every update to the car's history.</p>`;
-  $("#send").onclick = () => {
-    for (const [k, on] of Object.entries(snapshot.checked)) if (on) c.last[k] = new Date(today);
-    $("#status").textContent = "Delivered";
-    $("#send").disabled = true; $("#send").textContent = "Sent ✓";
-    toast(`Update sent to ${first(c)}`);
-    setTimeout(() => go("today"), 1400);
-  };
-}
-
-function renderReport(c) {
-  const r = reports[c.id];
-  setHeader("Monthly report", `What ${c.owner} gets on the 1st`);
-  const sales = (r && r.sales) || [];
-  view.innerHTML = `
-    <button class="back" data-car="${c.id}">‹ Back</button>
-    <div class="phone">
-      <div class="to">To<b>${esc(c.owner)} · owner</b></div>
-      <div class="bubble out">${r ? esc(r.text) : "Report not generated yet."}</div>
-      <div class="meta">${generatedAt ? "Generated " + new Date(generatedAt).toLocaleDateString("en-US",{month:"short",day:"numeric"}) : ""}</div>
-    </div>
-    <div class="section">Market watch sources</div>
-    ${sales.length ? sales.map(s => `<a class="car" href="${esc(s.url)}" target="_blank" rel="noopener" style="text-decoration:none">
-        <div><h3>$${s.price_usd.toLocaleString()} · ${esc(s.venue)}</h3><p>${esc(s.date)} · ${esc(s.source)}</p></div></a>`).join("")
-      : `<p class="muted">${marketRan ? "No sales passed the checks this month, so the report says so instead of guessing." : "Market watch hasn't run yet. Once it does, every price here links to the sale it came from."}</p>`}
-    <p class="rules"><b>How market watch works:</b> Perplexity searches auction sites for this model, and Grok lists the sales it finds with the exact words that state each price. A sale only makes the report if that quote appears word for word in the search result, the price is in the quote, and it sold in the last 45 days. The link always comes from the search result, never from the AI. Care lines are counted from the check-in log in code.</p>`;
-}
-
-const esc = s => String(s ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
-const escapeHtml = s => s.replace(/[&<>]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[ch]);
-function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("on"), 1800); }
-
-// ---------- navigation ----------
-function go(next) {
-  tab = next;
-  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
-  const n = openRequests().length; const dot = $("#reqdot"); dot.textContent = n; dot.classList.toggle("hidden", !n);
-  ({ today: renderToday, cars: renderCars, requests: renderRequests })[tab]();
-  window.scrollTo(0, 0);
-}
+function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("on"), 1800); }
+function renderAll() { renderKpis(); renderFleet(); renderSide(); }
+function mob(where) { document.body.dataset.m = where; document.querySelectorAll("nav.mob button").forEach(b => b.classList.toggle("on", b.dataset.mob === where)); window.scrollTo(0, 0); }
+const narrow = () => innerWidth <= 1100;
 
 document.addEventListener("click", e => {
-  const t = e.target.closest("[data-tab],[data-car],[data-back],[data-tell],[data-report],[data-confirm],#newreq");
+  const t = e.target.closest("[data-car],[data-close],[data-tab],[data-mode],[data-confirm],[data-tell],[data-sim],[data-mob]");
   if (!t) return;
-  if (t.dataset.tab) return go(t.dataset.tab);
-  if (t.dataset.back !== undefined) return go(tab);
-  if (t.dataset.car) { window.scrollTo(0, 0); return renderCheckin(cars.find(c => c.id === +t.dataset.car)); }
-  if (t.dataset.tell) { requests.find(r => r.id === +t.dataset.tell).told = true; toast("Owner texted"); return renderRequests(); }
-  if (t.dataset.report) { window.scrollTo(0, 0); return renderReport(cars.find(c => c.id === +t.dataset.report)); }
-  if (t.dataset.confirm) {
-    const a = aiTasks.find(x => x.text_id === t.dataset.confirm); a.done = true;
-    requests.push({ id: requests.length + 1, carId: a.car_id, from: a.owner, text: a.text, due: new Date(a.due),
-      steps: ["Charge battery to full", "Set tire pressure to spec", "Wash and wipe down", "Pull to the front 30 min before"], done: [] });
-    toast("Task confirmed"); return go("requests");
+  const d = t.dataset;
+  if (d.car) { selected = +d.car; mode = "checkin"; photoUrl = null; renderAll(); if (narrow()) mob("side"); return; }
+  if (d.close !== undefined) { selected = null; renderAll(); if (narrow()) mob("fleet"); return; }
+  if (d.tab) { sideTab = d.tab; return renderSide(); }
+  if (d.mode) { mode = d.mode; return renderDetail(cars.find(c => c.id === selected)); }
+  if (d.mob) { if (d.mob === "side" && selected && document.body.dataset.m === "side") { selected = null; renderAll(); } return mob(d.mob); }
+  if (d.confirm) {
+    const a = aiTasks.find(x => x.text_id === d.confirm); a.done = true;
+    requests.push({ id: requests.length + 1, carId: a.car_id, from: a.owner, due: new Date(a.due), done: [], told: false, steps: [...STEPS] });
+    activity.unshift({ at: new Date(), car: name(cars.find(c => c.id === a.car_id)), text: `Pickup confirmed for ${a.owner}` });
+    toast("Pickup confirmed"); return renderAll();
   }
-  if (t.id === "newreq") {
-    const pool = cars.filter(c => !requests.some(r => r.carId === c.id));
+  if (d.tell) {
+    const r = requests.find(x => x.id === +d.tell); r.told = true;
+    activity.unshift({ at: new Date(), car: name(cars.find(c => c.id === r.carId)), text: `Texted ${r.from}: car is ready up front` });
+    toast("Owner texted"); return renderAll();
+  }
+  if (d.sim !== undefined) {
+    const pool = cars.filter(c => !requests.some(r => r.carId === c.id) && !aiTasks.some(t => t.car_id === c.id && !t.done));
     if (!pool.length) return toast("Every car already has a pickup");
     const c = pool[Math.floor(Math.random() * pool.length)];
-    requests.push({ id: requests.length + 1, carId: c.id, from: c.owner,
-      text: `Could you have the ${c.model.split(" ").slice(-1)[0]} ready Saturday at 10? Taking it to a show.`,
-      due: nextWeekday(6, 10), steps: ["Charge battery to full", "Set tire pressure to spec", "Detail for show", "Pull to the front 30 min before"], done: [] });
-    toast(`New text from ${c.owner}`); return go("requests");
+    requests.push({ id: requests.length + 1, carId: c.id, from: c.owner, due: nextWeekday(6, 10), done: [], told: false,
+      steps: ["Charge battery to full", "Set tire pressure to spec", "Detail for show", "Pull to the front 30 min before"] });
+    toast(`New pickup from ${c.owner}`); sideTab = "requests"; return renderAll();
   }
 });
 document.addEventListener("change", e => {
-  const t = e.target; if (!t.dataset.req) return;
-  const r = requests.find(x => x.id === +t.dataset.req); const i = +t.dataset.step;
-  r.done = t.checked ? [...new Set([...r.done, i])] : r.done.filter(x => x !== i);
-  go("requests");
+  const d = e.target.dataset; if (!d.req) return;
+  const r = requests.find(x => x.id === +d.req), i = +d.step;
+  r.done = e.target.checked ? [...new Set([...r.done, i])] : r.done.filter(x => x !== i);
+  renderAll();
 });
 
+function tick() { $("#clock").textContent = new Date().toLocaleString("en-US", { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }); }
+
 async function boot() {
+  tick(); setInterval(tick, 30000);
+  mob("fleet");
   const get = async f => { const r = await fetch(f, { cache: "no-store" }); if (!r.ok) throw new Error(f); return r.json(); };
   try {
-    cars = (await get("data/cars.json")).cars.map(fromJson);
-  } catch (e) {
-    view.innerHTML = `<p class="muted">Couldn't load the sample cars (data/cars.json).</p>`; return;
-  }
+    cars = (await get("data/cars.json")).cars.map(c => ({ ...c, last: Object.fromEntries(Object.entries(c.last).map(([k, d]) => [k, ago(d)])), reg: ahead(c.reg), ins: ahead(c.ins) }));
+  } catch (e) { $("#fleet").innerHTML = `<p class="empty">Couldn't load the sample cars.</p>`; return; }
+  try { checkins = (await get("data/checkins.json")).checkins; } catch (e) { /* activity log starts empty */ }
   try {
-    const rep = await get("data/generated/reports.json");
-    reports = Object.fromEntries(rep.reports.map(r => [r.car_id, r])); marketRan = rep.market_ran; generatedAt = rep.generated;
+    const rep = await get("data/generated/reports.json"); reports = Object.fromEntries(rep.reports.map(r => [r.car_id, r]));
+    const m = await get("data/generated/market.json"); market = m.models || {}; marketAt = rep.market_ran ? m.generated : null;
     aiTasks = (await get("data/generated/tasks.json")).tasks || [];
-  } catch (e) { /* the monthly job hasn't produced files yet: the app still works */ }
-  go("today");
+  } catch (e) { /* the monthly job hasn't run yet: the console still works */ }
+  const sales = Object.values(market).reduce((n, v) => n + (v.sales || []).length, 0);
+  const failed = Object.values(market).some(v => v.failed);
+  $("#syncline").innerHTML = marketAt
+    ? `<span class="dot ${failed ? "warn" : ""}"></span>Market watch · ${Object.keys(market).length} models · ${sales} verified sales · ${fmt(new Date(marketAt))}`
+    : `<span class="dot warn"></span>Market watch not run yet`;
+  renderAll();
 }
 boot();
+}
 </script>
 </body>
 </html>

@@ -14,7 +14,7 @@ RESULTS = [
     {"title": "2022 Porsche 911 GT3 6-Speed", "url": "https://bringatrailer.com/listing/2022-porsche-911-gt3-42/",
      "date": "2026-12-10", "snippet": "Sold for $231,000 on 12/10/26. Shark Blue over black, 6-speed manual."},
     {"title": "GT3 Touring", "url": "https://carsandbids.com/auctions/abc/2022-porsche-911-gt3",
-     "date": "2026-09-01", "snippet": "Sold for $219,500 to a buyer in Texas."},
+     "date": "2026-05-01", "snippet": "Sold for $219,500 to a buyer in Texas."},
     {"title": "GT3 no date", "url": "https://classic.com/x", "date": None, "snippet": "Bid to $250k, reserve not met."},
 ]
 SALE = {"result": 1, "price_usd": 231000, "date": "2026-12-10", "venue": "Bring a Trailer", "quote": "Sold for $231,000"}
@@ -30,7 +30,7 @@ def test_sale_quoted_word_for_word_is_kept_with_the_search_results_link():
     ({"quote": "Sold for $251,000"}, "not found word for word"),       # made-up quote
     ({"price_usd": 251000}, "isn't in the quote"),                      # price doesn't match the quote
     ({"result": 9}, "doesn't exist"),                                   # points at a result that isn't there
-    ({"result": 2, "quote": "Sold for $219,500", "price_usd": 219500}, "last 45 days"),  # too old
+    ({"result": 2, "quote": "Sold for $219,500", "price_usd": 219500}, "last 6 months"),  # too old
     ({"result": "first"}, "bad result number"),
     ({"price_usd": 120, "quote": "Sold for $231,000"}, "isn't in the quote"),
 ])
@@ -52,13 +52,14 @@ def test_price_must_be_in_the_quote(quote, price, ok):
     assert core.price_in(quote, price) is ok
 
 
-def test_keeps_newest_three():
+def test_keeps_newest_five():
+    ds = (1, 3, 5, 7, 9, 12, 15)
     results = [{"title": "t", "url": f"https://bringatrailer.com/l/{d}", "date": f"2026-12-{d:02d}",
-                "snippet": f"Sold for ${200000 + d:,}"} for d in (1, 5, 9, 12, 15)]
+                "snippet": f"Sold for ${200000 + d:,}"} for d in ds]
     reading = {"sales": [{"result": i + 1, "price_usd": 200000 + d, "date": None, "venue": "BaT",
-                          "quote": f"Sold for ${200000 + d:,}"} for i, d in enumerate((1, 5, 9, 12, 15))]}
+                          "quote": f"Sold for ${200000 + d:,}"} for i, d in enumerate(ds)]}
     kept, _ = core.verify_sales(results, reading, TODAY)
-    assert [s["date"] for s in kept] == ["2026-12-15", "2026-12-12", "2026-12-09"]
+    assert [s["date"] for s in kept] == ["2026-12-15", "2026-12-12", "2026-12-09", "2026-12-07", "2026-12-05"]
 
 
 CARS = [{"id": 8, "year": 1966, "model": "Ford Bronco", "color": "Sage Green", "owner": "Nina L."}]
@@ -170,7 +171,7 @@ def test_api_error_keeps_the_reason_and_run_reports_failure(tmp_path, monkeypatc
 
 def test_search_only_asks_for_recent_pages_on_auction_sites():
     body = core.search_body(CAR, TODAY)
-    assert body["search_after_date_filter"] == "11/07/2026" and "bringatrailer.com" in body["search_domain_filter"]
+    assert body["search_after_date_filter"] == "06/23/2026" and "bringatrailer.com" in body["search_domain_filter"]
 
 
 def test_grok_timeout_is_retried_once():
