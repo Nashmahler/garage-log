@@ -77,10 +77,11 @@ class FakePost:
 
     def __call__(self, url, **kw):
         self.calls += 1
+        url_ = url
         payload = self.payload
 
         class R:
-            def raise_for_status(self): pass
+            status_code, url, text = 200, url_, ""
             def json(self): return payload
         return R()
 
