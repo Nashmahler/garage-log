@@ -10,42 +10,54 @@ NOW = datetime(2026, 12, 22, 17, 0)
 CAR = {"id": 1, "year": 2022, "model": "Porsche 911 GT3", "color": "Shark Blue", "owner": "James R."}
 
 
-def perplexity_payload(sales, urls):
-    return {"output": [
-        {"type": "search_results", "results": [{"id": i + 1, "url": u, "title": "t"} for i, u in enumerate(urls)]},
-        {"type": "message", "content": [{"type": "output_text", "text": "Here you go:\n```json\n" + json.dumps({"sales": sales}) + "\n```"}]},
-    ]}
+RESULTS = [
+    {"title": "2022 Porsche 911 GT3 6-Speed", "url": "https://bringatrailer.com/listing/2022-porsche-911-gt3-42/",
+     "date": "2026-12-10", "snippet": "Sold for $231,000 on 12/10/26. Shark Blue over black, 6-speed manual."},
+    {"title": "GT3 Touring", "url": "https://carsandbids.com/auctions/abc/2022-porsche-911-gt3",
+     "date": "2026-09-01", "snippet": "Sold for $219,500 to a buyer in Texas."},
+    {"title": "GT3 no date", "url": "https://classic.com/x", "date": None, "snippet": "Bid to $250k, reserve not met."},
+]
+SALE = {"result": 1, "price_usd": 231000, "date": "2026-12-10", "venue": "Bring a Trailer", "quote": "Sold for $231,000"}
 
 
-SALE = {"date": "2026-12-10", "venue": "Bring a Trailer", "price_usd": 231000, "url": "https://bringatrailer.com/listing/2022-porsche-911-gt3-42/"}
-
-
-def test_sale_with_a_cited_link_is_kept():
-    kept, dropped = core.verify_sales(perplexity_payload([SALE], ["https://www.bringatrailer.com/listing/2022-porsche-911-gt3-42"]), TODAY)
-    assert [s["price_usd"] for s in kept] == [231000] and kept[0]["source"] == "bringatrailer.com" and not dropped
+def test_sale_quoted_word_for_word_is_kept_with_the_search_results_link():
+    kept, dropped = core.verify_sales(RESULTS, {"sales": [SALE]}, TODAY)
+    assert kept[0]["price_usd"] == 231000 and kept[0]["url"] == RESULTS[0]["url"] and not dropped
+    assert kept[0]["source"] == "bringatrailer.com"
 
 
 @pytest.mark.parametrize("change,reason", [
-    ({"url": "https://made-up.example/sale"}, "not among search sources"),
-    ({"price_usd": 120}, "price out of range"),
-    ({"date": "2026-09-01"}, "outside window"),
-    ({"date": "2027-01-15"}, "outside window"),
-    ({"price_usd": "about 230k"}, "bad date or price"),
+    ({"quote": "Sold for $251,000"}, "not found word for word"),       # made-up quote
+    ({"price_usd": 251000}, "isn't in the quote"),                      # price doesn't match the quote
+    ({"result": 9}, "doesn't exist"),                                   # points at a result that isn't there
+    ({"result": 2, "quote": "Sold for $219,500", "price_usd": 219500}, "last 45 days"),  # too old
+    ({"result": "first"}, "bad result number"),
+    ({"price_usd": 120, "quote": "Sold for $231,000"}, "isn't in the quote"),
 ])
 def test_sales_failing_any_check_are_dropped(change, reason):
-    sale = {**SALE, **change}
-    kept, dropped = core.verify_sales(perplexity_payload([sale], [SALE["url"]]), TODAY)
+    kept, dropped = core.verify_sales(RESULTS, {"sales": [{**SALE, **change}]}, TODAY)
     assert kept == [] and reason in dropped[0]
 
 
-def test_unreadable_reply_means_no_sales_not_a_crash():
-    payload = {"output": [{"type": "message", "content": [{"text": "I couldn't find anything."}]}]}
-    assert core.verify_sales(payload, TODAY) == ([], [core.verify_sales(payload, TODAY)[1][0]])
+def test_quote_check_ignores_spacing_and_case():
+    kept, _ = core.verify_sales(RESULTS, {"sales": [{**SALE, "quote": "sold  for $231,000"}]}, TODAY)
+    assert len(kept) == 1
+
+
+@pytest.mark.parametrize("quote,price,ok", [
+    ("Sold for $231,000", 231000, True), ("sold for $231k", 231000, True),
+    ("hammer price $1.2M", 1200000, True), ("Sold for $231,000", 213000, False),
+])
+def test_price_must_be_in_the_quote(quote, price, ok):
+    assert core.price_in(quote, price) is ok
 
 
 def test_keeps_newest_three():
-    sales = [{**SALE, "date": f"2026-12-{d:02d}", "url": f"https://bringatrailer.com/l/{d}"} for d in (1, 5, 9, 12, 15)]
-    kept, _ = core.verify_sales(perplexity_payload(sales, [s["url"] for s in sales]), TODAY)
+    results = [{"title": "t", "url": f"https://bringatrailer.com/l/{d}", "date": f"2026-12-{d:02d}",
+                "snippet": f"Sold for ${200000 + d:,}"} for d in (1, 5, 9, 12, 15)]
+    reading = {"sales": [{"result": i + 1, "price_usd": 200000 + d, "date": None, "venue": "BaT",
+                          "quote": f"Sold for ${200000 + d:,}"} for i, d in enumerate((1, 5, 9, 12, 15))]}
+    kept, _ = core.verify_sales(results, reading, TODAY)
     assert [s["date"] for s in kept] == ["2026-12-15", "2026-12-12", "2026-12-09"]
 
 
@@ -86,14 +98,27 @@ class FakePost:
         return R()
 
 
-def test_one_call_per_model_per_month_then_cached(tmp_path, monkeypatch):
+def test_one_search_and_one_read_per_model_per_month_then_cached(tmp_path, monkeypatch):
     monkeypatch.setattr(core, "CACHE", tmp_path)
     monkeypatch.setenv("PERPLEXITY_API_KEY", "test")
-    post = FakePost(perplexity_payload([SALE], [SALE["url"]]))
-    cars = [CAR, {**CAR, "id": 2, "owner": "Someone"}]  # same model twice: one call
+    monkeypatch.setenv("XAI_API_KEY", "test")
+    grok = {"output": [{"type": "message", "content": [{"type": "output_text", "text": json.dumps({"sales": [SALE]})}]}]}
+    calls = []
+
+    def post(url, **kw):
+        calls.append(url)
+        payload = {"results": RESULTS} if url.endswith("/search") else grok
+
+        class R:
+            status_code, text = 200, ""
+            def json(self): return payload
+        R.url = url
+        return R()
+    cars = [CAR, {**CAR, "id": 2, "owner": "Someone"}]  # same model twice
     first = core.market_watch(cars, TODAY, post, log=lambda *_: None)
     core.market_watch(cars, TODAY, post, log=lambda *_: None)
-    assert post.calls == 1 and first["2022 Porsche 911 GT3"]["sales"][0]["price_usd"] == 231000
+    assert len(calls) == 2  # one search + one Grok read, then cached
+    assert first["2022 Porsche 911 GT3"]["sales"][0]["price_usd"] == 231000
 
 
 def test_grok_reply_flows_through_to_a_proposed_task(tmp_path, monkeypatch):
@@ -136,6 +161,7 @@ def test_api_error_keeps_the_reason_and_run_reports_failure(tmp_path, monkeypatc
 
     class R:
         status_code, url, text = 403, "https://api.perplexity.ai/v1/agent", '{"error": "insufficient credits"}'
+    monkeypatch.setenv("XAI_API_KEY", "test")
     out = core.market_watch([CAR], TODAY, lambda *a, **k: R(), log=lambda *_: None)
     entry = out["2022 Porsche 911 GT3"]
     assert entry["failed"] and "insufficient credits" in entry["dropped"][0]

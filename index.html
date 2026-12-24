@@ -318,7 +318,7 @@ function renderReport(c) {
     ${sales.length ? sales.map(s => `<a class="car" href="${esc(s.url)}" target="_blank" rel="noopener" style="text-decoration:none">
         <div><h3>$${s.price_usd.toLocaleString()} · ${esc(s.venue)}</h3><p>${esc(s.date)} · ${esc(s.source)}</p></div></a>`).join("")
       : `<p class="muted">${marketRan ? "No sales passed the checks this month, so the report says so instead of guessing." : "Market watch hasn't run yet. Once it does, every price here links to the sale it came from."}</p>`}
-    <p class="rules"><b>How market watch works:</b> Perplexity searches recent public sales of this model. A sale only makes the report if its link was one of the sources the search returned, it has a real price, and it sold in the last 45 days. Care lines are counted from the check-in log in code.</p>`;
+    <p class="rules"><b>How market watch works:</b> Perplexity searches auction sites for this model, and Grok lists the sales it finds with the exact words that state each price. A sale only makes the report if that quote appears word for word in the search result, the price is in the quote, and it sold in the last 45 days. The link always comes from the search result, never from the AI. Care lines are counted from the check-in log in code.</p>`;
 }
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);

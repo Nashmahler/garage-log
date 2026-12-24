@@ -1,13 +1,15 @@
 """Garage Log monthly job: market watch (Perplexity), owner texts to tasks (Grok), owner reports.
 
 Rules, all enforced here in code:
-  - A sale reaches an owner only if its link was one of the sources Perplexity's search returned,
-    it has a real price, and its date is within MARKET_WINDOW_DAYS. Otherwise it is dropped.
+  - Market watch: Perplexity Search finds pages on auction sites, Grok lists the sales it sees with the
+    exact words that state each price, and a sale reaches an owner only if that quote appears word for
+    word in the search result, the price is in the quote, and the sale is within MARKET_WINDOW_DAYS.
+    The link always comes from the search result itself, never from the model.
     No verified sales -> the report says so. Nothing is guessed.
   - An owner text becomes a *proposed* task only if Grok's reading checks out: the car belongs to
     that owner, and the date and time are real and in the future. A person confirms it in the app.
   - Care summaries, due dates and deadlines are computed in code, never by a model.
-  - At most one Perplexity call per car model per month and one Grok call per text, cached by input.
+  - At most one search and one Grok read per car model per month, and one Grok call per text, cached by input.
 """
 import hashlib
 import json
@@ -30,7 +32,7 @@ MAX_SALES_PER_CAR = 3
 MAX_PERPLEXITY_CALLS = 12
 MAX_GROK_CALLS = 20
 
-PERPLEXITY_URL = os.environ.get("PERPLEXITY_URL", "https://api.perplexity.ai/v1/agent")
+PERPLEXITY_SEARCH_URL = os.environ.get("PERPLEXITY_SEARCH_URL", "https://api.perplexity.ai/search")
 GROK_URL = os.environ.get("GROK_BASE_URL", "https://api.x.ai/v1").rstrip("/") + "/responses"
 GROK_MODEL = os.environ.get("GROK_MODEL", "grok-4.7")
 
@@ -105,83 +107,127 @@ def cached_call(kind, key_obj, call):
 
 
 # ---------------- market watch ----------------
+# Perplexity Search finds pages; Grok reads them and quotes where each price came from;
+# code checks every sale against the search results before it can reach an owner.
 
-def ask_perplexity(car, today, post=requests.post):
-    prompt = (f"Find public sales of a {car['year']} {car['model']} completed between "
-              f"{today - timedelta(days=MARKET_WINDOW_DAYS)} and {today}: auction results (Bring a Trailer, "
-              "RM Sotheby's, Gooding, Mecum, Cars & Bids) or dealer sales with a stated sold price. "
-              "Reply with only JSON: {\"sales\": [{\"date\": \"YYYY-MM-DD\", \"venue\": \"...\", "
-              "\"price_usd\": 123456, \"url\": \"link to that exact sale\"}]}. Only include sales you found a "
-              "source for. If you found none, reply {\"sales\": []}.")
-    r = post(PERPLEXITY_URL, timeout=90,
+AUCTION_SITES = ["bringatrailer.com", "carsandbids.com", "rmsothebys.com", "goodingco.com", "mecum.com",
+                 "broadarrow.com", "bonhams.com", "classic.com", "hagerty.com", "pcarmarket.com"]
+
+SALES_SCHEMA = {
+    "type": "object",
+    "properties": {"sales": {"type": "array", "items": {
+        "type": "object",
+        "properties": {
+            "result": {"type": "integer", "description": "number of the search result the sale came from"},
+            "price_usd": {"type": "integer"},
+            "date": {"type": ["string", "null"], "description": "YYYY-MM-DD sale date if the text gives one"},
+            "venue": {"type": "string"},
+            "quote": {"type": "string", "description": "the exact words from that result that state the price"},
+        },
+        "required": ["result", "price_usd", "date", "venue", "quote"]}}},
+    "required": ["sales"],
+}
+
+
+def search_sales(car, post=requests.post):
+    r = post(PERPLEXITY_SEARCH_URL, timeout=60,
              headers={"Authorization": f"Bearer {os.environ['PERPLEXITY_API_KEY']}", "Content-Type": "application/json"},
-             json={"effort": "fast", "input": prompt, "max_output_tokens": 1200,
-                   "tools": [{"type": "web_search", "max_results": 10,
-                              "filters": {"search_recency_filter": "month"}}]})
+             json={"query": f"{car['year']} {car['model']} sold for", "max_results": 10, "country": "US",
+                   "max_tokens_per_page": 800, "search_domain_filter": AUCTION_SITES})
     raise_with_reason(r)
     return r.json()
 
 
-def source_urls(payload):
-    """Every URL Perplexity's web search actually returned for this answer."""
-    urls = set()
-    for item in payload.get("output", []) or []:
-        if item.get("type") == "search_results":
-            for res in item.get("results", []) or []:
-                if res.get("url"):
-                    urls.add(norm_url(res["url"]))
-    for u in payload.get("citations", []) or []:  # older shape, kept for safety
-        urls.add(norm_url(u))
-    urls.discard("")
-    return urls
+def ask_grok_for_sales(car, results, today, post=requests.post):
+    listing = "\n\n".join(f"[{i}] {res.get('title', '')}\nURL: {res.get('url', '')}\nDate: {res.get('date')}\n"
+                           f"Text: {res.get('snippet', '')}" for i, res in enumerate(results, 1))
+    prompt = (f"Today is {today}. Below are search results about sales of a {car['year']} {car['model']}.\n"
+              "List every completed sale of that exact year and model with a stated sold price. For each, give the "
+              "result number, the price in US dollars, the sale date if stated, the venue, and the exact words from "
+              "that result's text that state the price (copy them exactly). Skip asking prices, estimates, bids "
+              "that didn't sell, and other years or models. If there are none, return an empty list.\n\n" + listing)
+    r = post(GROK_URL, timeout=60,
+             headers={"Authorization": f"Bearer {os.environ['XAI_API_KEY']}", "Content-Type": "application/json"},
+             json={"model": GROK_MODEL, "input": prompt,
+                   "text": {"format": {"type": "json_schema", "name": "sales", "schema": SALES_SCHEMA}}})
+    raise_with_reason(r)
+    return r.json()
 
 
-def verify_sales(payload, today):
-    """Keep only sales that pass every check. Returns (kept, dropped_reasons)."""
+def squash(text):
+    return re.sub(r"\s+", " ", str(text or "")).strip().lower()
+
+
+def price_in(quote, price):
+    q = squash(quote).replace(" ", "")
+    forms = {f"{price:,}", str(price)}
+    if price % 1000 == 0:
+        forms |= {f"{price // 1000}k", f"{price // 1000},000"}
+    if price % 100_000 == 0:
+        forms.add(f"{price / 1_000_000:g}m")
+    return any(f in q for f in forms)
+
+
+def verify_sales(results, reading, today):
+    """Keep only sales that pass every check against the search results. Returns (kept, dropped_reasons)."""
     kept, dropped = [], []
-    try:
-        claimed = first_json(response_text(payload)).get("sales", [])
-    except (ValueError, AttributeError) as exc:
-        return [], [f"unreadable reply: {exc}"]
-    sources = source_urls(payload)
-    for s in claimed if isinstance(claimed, list) else []:
-        url = str(s.get("url") or "")
+    window_start = today - timedelta(days=MARKET_WINDOW_DAYS)
+    for s in (reading or {}).get("sales", []) if isinstance(reading, dict) else []:
         try:
-            sold = date.fromisoformat(str(s.get("date")))
-            price = int(s.get("price_usd"))
+            idx, price = int(s.get("result")), int(s.get("price_usd"))
         except (TypeError, ValueError):
-            dropped.append(f"bad date or price: {s}")
+            dropped.append(f"bad result number or price: {s}")
             continue
-        if norm_url(url) not in sources:
-            dropped.append(f"link not among search sources: {url}")
+        if not 1 <= idx <= len(results):
+            dropped.append(f"result [{idx}] doesn't exist")
+            continue
+        res = results[idx - 1]
+        quote = str(s.get("quote") or "")
+        when = res.get("date") or s.get("date")
+        try:
+            sold = date.fromisoformat(str(when)[:10])
+        except ValueError:
+            sold = None
+        if not quote or squash(quote) not in squash(res.get("snippet")):
+            dropped.append(f"quote not found word for word in result [{idx}]")
+        elif not price_in(quote, price):
+            dropped.append(f"price {price:,} isn't in the quote: {quote[:80]}")
         elif not PRICE_MIN <= price <= PRICE_MAX:
             dropped.append(f"price out of range: {price}")
-        elif not (today - timedelta(days=MARKET_WINDOW_DAYS)) <= sold <= today:
-            dropped.append(f"date outside window: {sold}")
+        elif sold is None or not window_start <= sold <= today:
+            dropped.append(f"no sale date in the last {MARKET_WINDOW_DAYS} days ({when})")
         else:
+            url = res.get("url", "")
             kept.append({"date": sold.isoformat(), "venue": str(s.get("venue") or host(url))[:60],
-                         "price_usd": price, "url": url, "source": host(url)})
+                         "price_usd": price, "url": url, "source": host(url), "quote": quote[:200]})
     kept.sort(key=lambda s: s["date"], reverse=True)
     return kept[:MAX_SALES_PER_CAR], dropped
 
 
 def market_watch(cars, today, post=requests.post, log=print):
     month = today.strftime("%Y-%m")
-    results, calls = {}, 0
+    results_out, calls = {}, {"search": 0, "grok": 0}
     for model_key in sorted({f"{c['year']} {c['model']}" for c in cars}):
         car = next(c for c in cars if f"{c['year']} {c['model']}" == model_key)
         failed = False
         try:
-            payload, fresh = cached_call("perplexity", {"model": model_key, "month": month},
-                                         lambda: _limited(calls, MAX_PERPLEXITY_CALLS, lambda: ask_perplexity(car, today, post)))
-            calls += fresh
-            sales, dropped = verify_sales(payload, today)
+            found, fresh = cached_call("perplexity-search", {"model": model_key, "month": month},
+                                       lambda: _limited(calls["search"], MAX_PERPLEXITY_CALLS, lambda: search_sales(car, post)))
+            calls["search"] += fresh
+            results = found.get("results", []) or []
+            if results:
+                payload, fresh = cached_call("grok-sales", {"model": model_key, "results": results},
+                                             lambda: _limited(calls["grok"], MAX_GROK_CALLS, lambda: ask_grok_for_sales(car, results, today, post)))
+                calls["grok"] += fresh
+                sales, dropped = verify_sales(results, first_json(response_text(payload)), today)
+            else:
+                sales, dropped = [], ["search found no pages"]
         except Exception as exc:  # one model failing must not stop the run
             sales, dropped, failed = [], [f"{type(exc).__name__}: {exc}"], True
             log(f"FAILED market watch for {model_key}: {dropped[0]}")
-        results[model_key] = {"sales": sales, "dropped": dropped, "checked": today.isoformat(), "failed": failed}
+        results_out[model_key] = {"sales": sales, "dropped": dropped, "checked": today.isoformat(), "failed": failed}
         log(f"market {model_key}: {len(sales)} verified, {len(dropped)} dropped")
-    return results
+    return results_out
 
 
 def _limited(used, cap, call):
@@ -304,9 +350,10 @@ def run(today=None, now=None, post=requests.post, log=print):
     cars = load("cars.json")["cars"]
     checkins = load("checkins.json")["checkins"]
     texts = load("owner_texts.json")["texts"]
-    market = market_watch(cars, today, post, log) if os.environ.get("PERPLEXITY_API_KEY") else {}
+    keys = os.environ.get("PERPLEXITY_API_KEY") and os.environ.get("XAI_API_KEY")
+    market = market_watch(cars, today, post, log) if keys else {}
     if not market:
-        log("PERPLEXITY_API_KEY not set: skipping market watch")
+        log("PERPLEXITY_API_KEY or XAI_API_KEY not set: skipping market watch")
     tasks = read_texts(texts, cars, now, post, log) if os.environ.get("XAI_API_KEY") else []
     if not tasks:
         log("XAI_API_KEY not set (or no texts): skipping owner texts")
