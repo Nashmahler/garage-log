@@ -1,0 +1,125 @@
+{
+ "created_at": 1798123469,
+ "completed_at": 1798123472,
+ "id": "ca0ecde5-f4ee-9b7d-957e-8039123d8793",
+ "max_output_tokens": null,
+ "model": "grok-4.7",
+ "object": "response",
+ "output": [
+  {
+   "id": "rs_ca0ecde5-f4ee-9b7d-957e-8039123d8793",
+   "summary": [
+    {
+     "text": "I need to parse the storage client's message and return a JSON object with car_id, date, and time. I will check if they requested a specific car pickup.",
+     "type": "summary_text"
+    }
+   ],
+   "type": "reasoning",
+   "status": "completed",
+   "encrypted_content": "9sackS4c50fLuoVlBLNp96CtZRaOnEAXl1AHHBqjclUVybil6ugGbEJrFBqPWW9HajglouF7jLQIk9KkWDuQOBTokNFteDNkf9CLoDKwT/b2LmWuuOl2mMaFL6V5cfBLIVFwoWoJr2hVkRjBFu+EKldcFlCQ+p8Muo3pmKcFNdJKIhe2D9qpS3vZ0IAX8RQJ1V6afXB/T2kQwxDY/CUqRvaVWB/Kl2KMhn6f0oGMTpigxyHXW6AfPYB31UYyAdvw0RODhac6npTaTIbR2y1nxgKdIt/syKBW4pThjtQt3OL86A2N9Q01o6NEtO7FHYJxnijNb7IKGmjm4xKF1LQLAuRbr0BPM6K3a6XmVPIOVfxcE6/HxDc54GDsPUdAi+MefzUSpPTTAI84lnpsI3sC4NVwrmJ3mGcNn/FlME/PhWkXGuFjYVQRvZQQ9RjQOKw9mdtIz3CtncPfs51+tmRCLny2LTjpHL6O7JaarfGNBnGwM25zZ40YDW7SpMHC+mR1bIUKal6RIoZUAm+NpuHO8OmMI81qLN+4GYEyZn7X8yTSud5OvR1wdeTv+cBUIHWCgot295A+utvLITTAPqUW8tG25bDXp+NGNBNtc+G8j1Vwc5YyXRB37s0sczw4ve8Nn2rUQ1CJbLV7BTmto/3y6Lc"
+  },
+  {
+   "content": [
+    {
+     "type": "output_text",
+     "text": "{\"is_request\":false,\"car_id\":null,\"date\":null,\"time\":null,\"summary\":\"Client thanked the shop for an update and said it looks great; not a request to have a car ready.\"}",
+     "logprobs": [],
+     "annotations": []
+    }
+   ],
+   "id": "msg_ca0ecde5-f4ee-9b7d-957e-8039123d8793",
+   "role": "assistant",
+   "type": "message",
+   "status": "completed"
+  }
+ ],
+ "parallel_tool_calls": true,
+ "previous_response_id": null,
+ "reasoning": {
+  "effort": "high",
+  "summary": "detailed"
+ },
+ "temperature": 0.7,
+ "text": {
+  "format": {
+   "type": "json_schema",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "is_request": {
+      "type": "boolean"
+     },
+     "car_id": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "date": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "YYYY-MM-DD"
+     },
+     "time": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "24-hour HH:MM"
+     },
+     "summary": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "is_request",
+     "car_id",
+     "date",
+     "time",
+     "summary"
+    ]
+   }
+  }
+ },
+ "tool_choice": "auto",
+ "tools": [],
+ "top_p": 0.95,
+ "usage": {
+  "input_tokens": 1484,
+  "input_tokens_details": {
+   "cached_tokens": 1152
+  },
+  "output_tokens": 219,
+  "output_tokens_details": {
+   "reasoning_tokens": 172
+  },
+  "total_tokens": 1703,
+  "num_sources_used": 0,
+  "num_server_side_tools_used": 0,
+  "cost_in_usd_ticks": 25540000,
+  "context_details": {
+   "input_tokens": 1484,
+   "output_tokens": 226
+  }
+ },
+ "user": null,
+ "incomplete_details": null,
+ "status": "completed",
+ "store": true,
+ "metadata": {
+  "system_fingerprint": "fp_f434a5e7933eba9f"
+ },
+ "background": false,
+ "service_tier": "default",
+ "truncation": "disabled",
+ "top_logprobs": 0,
+ "presence_penalty": 0.0,
+ "frequency_penalty": 0.0,
+ "prompt_cache_key": null,
+ "max_tool_calls": null,
+ "safety_identifier": null,
+ "error": null,
+ "instructions": null
+}

@@ -1,0 +1,125 @@
+{
+ "created_at": 1798123466,
+ "completed_at": 1798123469,
+ "id": "5c94a20a-18db-946a-9eae-aeaae82faed1",
+ "max_output_tokens": null,
+ "model": "grok-4.7",
+ "object": "response",
+ "output": [
+  {
+   "id": "rs_5c94a20a-18db-946a-9eae-aeaae82faed1",
+   "summary": [
+    {
+     "text": "I need to parse the request and return a JSON object with car_id, date, and time.",
+     "type": "summary_text"
+    }
+   ],
+   "type": "reasoning",
+   "status": "completed",
+   "encrypted_content": "AgYAnEVpNLuIi4d7jdGNsMWtX39rlYWauB409CWuke6PAW4e5/OYSHu13AY2rnOODr876DgR1h+4TTkjD1Pm0Z3MYw1bibIhBebjqJojkKKupN+XyfqQ8AskLhisBps75Isc9TMVocNeZFxwiPCYT5EovkiTQ6zAWHP5MnCVZIb0/SDDjkXhOLKytnyNaaANxDQevgFB48sS3dsIYFcWVB8KKcgxOVqsU0LbXjWRG4hNxFKg2NDVXH7jMTf4SmbdbHSDyIj+B5v4umZKJgiZFG1xwX8Qc+Zp9uOQCE/igvFLLylFhifww9pgOnZ1qeYpv1Rf+AOZUxcacjqQ88D03oP2PaGijRFtVZjYRQzjZ+dkGE/CCCl4qwKB4tbWf386F297hTIsnUv+T6jVsb6gIm/u7wOePtAKf/8X9d43Y5yuhrsYvr6h27kWqlf9CtD9Rw8frLW5c3ysiQ04vb3Uj3T1VtSmmLQbySZ6jTaAyf00Eo2rX/yGCJwYiXrTyTGCLluMJ1fMa0nYaGM1O+9y5ge5014w3eVXoqb0PqXZF0jtDXDvOd/haaSKWqm4gBJ933ckmNkSbynIwhU7F1mzjjrQXCaixBmskaCf+pAbvLMXo1unn7sbNWTJVEkMyQrY/0qiqZk+TfPjBcnK2qrdgLBr4gJzYapo6Rn9E0+lqOhkLCRJi3dTWbAGvrnSQOxnNwmO61IhsZv0orwF8aBngRcl9Heh9qBM4mvf2lKunRe/ClDazPl9XSInFR9b7tIbN75fmaxt+lIwDzJa0LY6kFFobHY7izYQ7FtYifWsNjblh9iy/4HFYKFuMjUJtQy0JiCkaaKzJx3oj9uRP+2bSsLf2BufSph7lOMGoEgqWdaGThum"
+  },
+  {
+   "content": [
+    {
+     "type": "output_text",
+     "text": "{\"is_request\":true,\"car_id\":4,\"date\":\"2026-12-25\",\"time\":\"16:30\",\"summary\":\"Have the Ford GT ready out front tomorrow at 4:30pm for a drive before the snow.\"}",
+     "logprobs": [],
+     "annotations": []
+    }
+   ],
+   "id": "msg_5c94a20a-18db-946a-9eae-aeaae82faed1",
+   "role": "assistant",
+   "type": "message",
+   "status": "completed"
+  }
+ ],
+ "parallel_tool_calls": true,
+ "previous_response_id": null,
+ "reasoning": {
+  "effort": "high",
+  "summary": "detailed"
+ },
+ "temperature": 0.7,
+ "text": {
+  "format": {
+   "type": "json_schema",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "is_request": {
+      "type": "boolean"
+     },
+     "car_id": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "date": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "YYYY-MM-DD"
+     },
+     "time": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "24-hour HH:MM"
+     },
+     "summary": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "is_request",
+     "car_id",
+     "date",
+     "time",
+     "summary"
+    ]
+   }
+  }
+ },
+ "tool_choice": "auto",
+ "tools": [],
+ "top_p": 0.95,
+ "usage": {
+  "input_tokens": 1500,
+  "input_tokens_details": {
+   "cached_tokens": 1152
+  },
+  "output_tokens": 242,
+  "output_tokens_details": {
+   "reasoning_tokens": 187
+  },
+  "total_tokens": 1742,
+  "num_sources_used": 0,
+  "num_server_side_tools_used": 0,
+  "cost_in_usd_ticks": 27240000,
+  "context_details": {
+   "input_tokens": 1500,
+   "output_tokens": 249
+  }
+ },
+ "user": null,
+ "incomplete_details": null,
+ "status": "completed",
+ "store": true,
+ "metadata": {
+  "system_fingerprint": "fp_f434a5e7933eba9f"
+ },
+ "background": false,
+ "service_tier": "default",
+ "truncation": "disabled",
+ "top_logprobs": 0,
+ "presence_penalty": 0.0,
+ "frequency_penalty": 0.0,
+ "prompt_cache_key": null,
+ "max_tool_calls": null,
+ "safety_identifier": null,
+ "error": null,
+ "instructions": null
+}

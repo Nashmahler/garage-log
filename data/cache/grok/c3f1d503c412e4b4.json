@@ -1,0 +1,125 @@
+{
+ "created_at": 1798123472,
+ "completed_at": 1798123477,
+ "id": "06e6cc8c-1c65-98d7-9e96-9f1a3a5979ca",
+ "max_output_tokens": null,
+ "model": "grok-4.7",
+ "object": "response",
+ "output": [
+  {
+   "id": "rs_06e6cc8c-1c65-98d7-9e96-9f1a3a5979ca",
+   "summary": [
+    {
+     "text": "I need to parse the request and return a JSON object with car_id, date, and time.\n\nThe client asked for a Porsche, but only a Ferrari is stored. The car_id should be null. The date is Friday (2026-12-25). Morning without an hour means null time.",
+     "type": "summary_text"
+    }
+   ],
+   "type": "reasoning",
+   "status": "completed",
+   "encrypted_content": "2mhVkhJTibO275rsTpGC/eGWA3j6906GyeHIdTbVfYces9c0M1px0H44aJ0HyVLiS0oen6kKQUDNqiGWU3ZOfuKS+/S/UatoD4ADZ0ekRNv5pztMdfSbIHquUnRjoTjj93mqHhbh3MZmKF+tzYM6GwvXWUeDFTj7f8s3IIywjfQPTk2QcRbO7WFYYIpodOJ/cfMEFvCYssPW5IyKkErhbwgSmV3c1AVfVS0cZrKJRI+FLQWMCFZgMe+nvOybtncfMmR3HVXMM/T0vkj/ZyrQqoHTTjtN2nMQisHCSu/k2yToitk5Zxj90Co+oGjAhSgECGyZ+vNv/ZJVvf0Kr7V1wGxm+ZVfLdteXBTPyEmSWRfuRP7pfNXNMo8qYO/V8LErOCCEY2gnxhDuwbAGNnbUItTvALCR9G/Nykla7prrsfzbVtciNW7y4QyNj/R6Sebe6WYHV2jXAkaP9nZTmz7rhmpOd/JE1vI21pmGKGgiamMkHByehqYrfjXH/28T2xFq95ban9Qy76tjtEJ9Np1ANGzBRCTv0TT62dHiU1PFtTVXw+ZPV0x+rXAFIux5BmUc68uE+IAzlGsfCn7F3Rav+pu58JTqQabLbtkoUugTFK6WzNGa0eYQSz13U+43XtfzjhKrSx9kKf/sH3YUZOI7mhP3vvW+CxtZSXjBeXb0Kq+oWxMLR2dqt5WNC7maDZ2gfmUagjIdl9eCm8gGgTW4l56LrMmx164B5F6VHgcKopJh7533QazG4j8u0wZPYy//cmtTRp9hPE6K7bBc5EMHAtF0yzRcQF4rIO8c5c6LpyoPzobJDMKB1kI11dXYn+z8oq/8dCna0hRh2IiwuDLoq7iIVck5RRw7TOe5S2SLp/p80zZvl/d2fMhaRAjx9GlnY/0X1lnPYjWWKoU+9QtrM0KTG10MGaByc1OE/gP3RpXZL4H1t3uXuyW2cAhjjqANWJQsAKkaqGapACrcyfP7RC9H/gJ/vB9Ku/C4uJ5CUgQVIOtgTtom/bfSVi9jI8i7KpiO6deIkqoHetbN2Ug6CcScJNg1c1qd3CYfnVmex5hKMAHb7PKoXi8ES2G7QJWmemXn6lZVzvDP3QTVDkBaA82gKdr5kMPlP6Jy7kl/yEZmJaMHQic4WjdAIWZY7U9b3fsZuqMrKa7t3W+EUCboWFlZpvH0uUIyAYJffZ2hnA7yOaW5NXgeNZ7Kq6A4XNDzlHydEPGt9Atce8fhgbUIA/1iOHsfq95HE0ZnzqcquxJ5j//o41E3ohJnr5ip1RziC6sLiPvqVsu+2yDZxxfhcH2/o9ET6ctweg3Omw5XW4WMOmMmpw"
+  },
+  {
+   "content": [
+    {
+     "type": "output_text",
+     "text": "{\"is_request\":true,\"car_id\":null,\"date\":\"2026-12-25\",\"time\":null,\"summary\":\"Client asked to have a Porsche ready Friday morning; no Porsche is stored (only a Ferrari), and no specific hour was given.\"}",
+     "logprobs": [],
+     "annotations": []
+    }
+   ],
+   "id": "msg_06e6cc8c-1c65-98d7-9e96-9f1a3a5979ca",
+   "role": "assistant",
+   "type": "message",
+   "status": "completed"
+  }
+ ],
+ "parallel_tool_calls": true,
+ "previous_response_id": null,
+ "reasoning": {
+  "effort": "high",
+  "summary": "detailed"
+ },
+ "temperature": 0.7,
+ "text": {
+  "format": {
+   "type": "json_schema",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "is_request": {
+      "type": "boolean"
+     },
+     "car_id": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "date": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "YYYY-MM-DD"
+     },
+     "time": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "24-hour HH:MM"
+     },
+     "summary": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "is_request",
+     "car_id",
+     "date",
+     "time",
+     "summary"
+    ]
+   }
+  }
+ },
+ "tool_choice": "auto",
+ "tools": [],
+ "top_p": 0.95,
+ "usage": {
+  "input_tokens": 1489,
+  "input_tokens_details": {
+   "cached_tokens": 1152
+  },
+  "output_tokens": 309,
+  "output_tokens_details": {
+   "reasoning_tokens": 252
+  },
+  "total_tokens": 1798,
+  "num_sources_used": 0,
+  "num_server_side_tools_used": 0,
+  "cost_in_usd_ticks": 31040000,
+  "context_details": {
+   "input_tokens": 1489,
+   "output_tokens": 316
+  }
+ },
+ "user": null,
+ "incomplete_details": null,
+ "status": "completed",
+ "store": true,
+ "metadata": {
+  "system_fingerprint": "fp_f434a5e7933eba9f"
+ },
+ "background": false,
+ "service_tier": "default",
+ "truncation": "disabled",
+ "top_logprobs": 0,
+ "presence_penalty": 0.0,
+ "frequency_penalty": 0.0,
+ "prompt_cache_key": null,
+ "max_tool_calls": null,
+ "safety_identifier": null,
+ "error": null,
+ "instructions": null
+}

@@ -1,0 +1,125 @@
+{
+ "created_at": 1798123458,
+ "completed_at": 1798123466,
+ "id": "b6ba612d-49ff-980e-8dc2-02241b47e378",
+ "max_output_tokens": null,
+ "model": "grok-4.7",
+ "object": "response",
+ "output": [
+  {
+   "id": "rs_b6ba612d-49ff-980e-8dc2-02241b47e378",
+   "summary": [
+    {
+     "text": "I need to parse the storage client's message and return a JSON object with the car ID, date, and time.\n\nThe message is a request to have the car ready. The matching car_id is 8. Saturday is 2026-12-26. The time is around 10:00 AM.",
+     "type": "summary_text"
+    }
+   ],
+   "type": "reasoning",
+   "status": "completed",
+   "encrypted_content": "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"
+  },
+  {
+   "content": [
+    {
+     "type": "output_text",
+     "text": "{\"is_request\":true,\"car_id\":8,\"date\":\"2026-12-26\",\"time\":\"10:00\",\"summary\":\"Have the 1966 Ford Bronco ready Saturday around 10 for a trip to Estes Park.\"}",
+     "logprobs": [],
+     "annotations": []
+    }
+   ],
+   "id": "msg_b6ba612d-49ff-980e-8dc2-02241b47e378",
+   "role": "assistant",
+   "type": "message",
+   "status": "completed"
+  }
+ ],
+ "parallel_tool_calls": true,
+ "previous_response_id": null,
+ "reasoning": {
+  "effort": "high",
+  "summary": "detailed"
+ },
+ "temperature": 0.7,
+ "text": {
+  "format": {
+   "type": "json_schema",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "is_request": {
+      "type": "boolean"
+     },
+     "car_id": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "date": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "YYYY-MM-DD"
+     },
+     "time": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "24-hour HH:MM"
+     },
+     "summary": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "is_request",
+     "car_id",
+     "date",
+     "time",
+     "summary"
+    ]
+   }
+  }
+ },
+ "tool_choice": "auto",
+ "tools": [],
+ "top_p": 0.95,
+ "usage": {
+  "input_tokens": 1496,
+  "input_tokens_details": {
+   "cached_tokens": 1152
+  },
+  "output_tokens": 554,
+  "output_tokens_details": {
+   "reasoning_tokens": 500
+  },
+  "total_tokens": 2050,
+  "num_sources_used": 0,
+  "num_server_side_tools_used": 0,
+  "cost_in_usd_ticks": 45880000,
+  "context_details": {
+   "input_tokens": 1496,
+   "output_tokens": 561
+  }
+ },
+ "user": null,
+ "incomplete_details": null,
+ "status": "completed",
+ "store": true,
+ "metadata": {
+  "system_fingerprint": "fp_f434a5e7933eba9f"
+ },
+ "background": false,
+ "service_tier": "default",
+ "truncation": "disabled",
+ "top_logprobs": 0,
+ "presence_penalty": 0.0,
+ "frequency_penalty": 0.0,
+ "prompt_cache_key": null,
+ "max_tool_calls": null,
+ "safety_identifier": null,
+ "error": null,
+ "instructions": null
+}

@@ -1,4 +1,37 @@
 {
- "generated": "2026-12-22T17:21",
- "tasks": []
+ "generated": "2026-12-24T14:44",
+ "tasks": [
+  {
+   "text_id": "txt_1",
+   "owner": "Nina L.",
+   "text": "Hi! Could you have the Bronco ready Saturday around 10? Taking it up to Estes Park.",
+   "status": "proposed",
+   "car_id": 8,
+   "due": "2026-12-26T10:00",
+   "summary": "Have the 1966 Ford Bronco ready Saturday around 10 for a trip to Estes Park."
+  },
+  {
+   "text_id": "txt_2",
+   "owner": "Marcus T.",
+   "text": "Can someone get the GT out front tomorrow at 4:30pm? Want to take it for a drive before the snow.",
+   "status": "proposed",
+   "car_id": 4,
+   "due": "2026-12-25T16:30",
+   "summary": "Have the Ford GT ready out front tomorrow at 4:30pm for a drive before the snow."
+  },
+  {
+   "text_id": "txt_3",
+   "owner": "Tom W.",
+   "text": "Thanks for the update! Looks great.",
+   "status": "not_a_request",
+   "reason": "not a pickup request"
+  },
+  {
+   "text_id": "txt_4",
+   "owner": "Elena M.",
+   "text": "Please have the Porsche ready Friday morning.",
+   "status": "needs_review",
+   "reason": "couldn't match the car to one this owner stores with us"
+  }
+ ]
 }
