@@ -199,13 +199,16 @@ def date_in_quote(quote):
         return None
 
 
-def is_listing_page(url):
-    """A page about one car (not a search, results or index page)."""
+def is_listing_page(url, year=None):
+    """A page about one car (not a search, results or index page). With a year, the link must name it,
+    so a model-wide page like /marketplace/ford/bronco can't stand in for one car's sale."""
     u = urlparse(url or "")
-    return not u.query and not re.search(r"/(results|search|auctions/?$|listings/?$)", u.path.lower())
+    if u.query or re.search(r"/(results|search|auctions/?$|listings/?$)", u.path.lower()):
+        return False
+    return year is None or str(year) in u.path
 
 
-def verify_sales(results, reading, today):
+def verify_sales(results, reading, today, year=None):
     """Keep only sales that pass every check against the search results. Returns (kept, dropped_reasons)."""
     kept, dropped = [], []
     window_start = today - timedelta(days=MARKET_WINDOW_DAYS)
@@ -231,8 +234,8 @@ def verify_sales(results, reading, today):
             dropped.append(f"price {price:,} isn't in the quote: {quote[:80]}")
         elif not PRICE_MIN <= price <= PRICE_MAX:
             dropped.append(f"price out of range: {price}")
-        elif not is_listing_page(res.get("url")):
-            dropped.append(f"result [{idx}] is a results or search page, not one car's listing")
+        elif not is_listing_page(res.get("url"), year):
+            dropped.append(f"result [{idx}] isn't one {year or ''} car's listing page".replace("  ", " "))
         elif sold is None or not window_start <= sold <= today:
             dropped.append(f"no sale date in the last 6 months ({when})")
         else:
@@ -266,7 +269,7 @@ def market_watch(cars, today, post=requests.post, log=print):
                 payload, fresh = cached_call("grok-sales", {"model": model_key, "results": results},
                                              lambda: _limited(calls["grok"], MAX_GROK_CALLS, lambda: ask_grok_for_sales(car, results, today, post)))
                 calls["grok"] += fresh
-                sales, dropped = verify_sales(results, first_json(response_text(payload)), today)
+                sales, dropped = verify_sales(results, first_json(response_text(payload)), today, car['year'])
             else:
                 sales, dropped = [], ["search found no pages"]
         except Exception as exc:  # one model failing must not stop the run

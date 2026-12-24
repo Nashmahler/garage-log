@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T15:25",
+ "generated": "2026-12-24T08:32",
  "market_ran": true,
  "reports": [
   {
@@ -163,16 +163,8 @@
   },
   {
    "car_id": 8,
-   "text": "Hi Nina, here's your December report for the 1966 Ford Bronco:\n\n\u2713 Battery checked 2x, last reading 12.8V\n\u2713 Started and run 1x\n\u2713 Maintenance wash 1x\n\u2713 2 photos added to your car's history\n\nMarket watch:\n\u2022 Hagerty Marketplace, Dec 23: $31,788 (hagerty.com)\n\u2022 Bring a Trailer, Nov 1: $9,000 (bringatrailer.com)\n\u2022 Bring a Trailer, Sep 15: $52,000 (bringatrailer.com)\n\u2022 Bring a Trailer, Sep 11: $34,250 (bringatrailer.com)\n\u2022 Bring a Trailer, Aug 24: $41,500 (bringatrailer.com)\n\n\u2014 Your storage team",
+   "text": "Hi Nina, here's your December report for the 1966 Ford Bronco:\n\n\u2713 Battery checked 2x, last reading 12.8V\n\u2713 Started and run 1x\n\u2713 Maintenance wash 1x\n\u2713 2 photos added to your car's history\n\nMarket watch:\n\u2022 Bring a Trailer, Nov 1: $9,000 (bringatrailer.com)\n\u2022 Bring a Trailer, Sep 15: $52,000 (bringatrailer.com)\n\u2022 Bring a Trailer, Sep 11: $34,250 (bringatrailer.com)\n\u2022 Bring a Trailer, Aug 24: $41,500 (bringatrailer.com)\n\u2022 Bring a Trailer, Jul 30: $215,000 (bringatrailer.com)\n\n\u2014 Your storage team",
    "sales": [
-    {
-     "date": "2026-12-23",
-     "venue": "Hagerty Marketplace",
-     "price_usd": 31788,
-     "url": "https://www.hagerty.com/marketplace/ford/bronco",
-     "source": "hagerty.com",
-     "quote": "Sold for $31,788"
-    },
     {
      "date": "2026-11-01",
      "venue": "Bring a Trailer",
@@ -204,6 +196,14 @@
      "url": "https://bringatrailer.com/listing/1966-ford-bronco-296/",
      "source": "bringatrailer.com",
      "quote": "sold for $41,500"
+    },
+    {
+     "date": "2026-07-30",
+     "venue": "Bring a Trailer",
+     "price_usd": 215000,
+     "url": "https://bringatrailer.com/listing/1966-ford-bronco-292/",
+     "source": "bringatrailer.com",
+     "quote": "sold for $215,000"
     }
    ]
   }

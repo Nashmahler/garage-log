@@ -1,16 +1,8 @@
 {
- "generated": "2026-12-24T15:25",
+ "generated": "2026-12-24T08:32",
  "models": {
   "1966 Ford Bronco": {
    "sales": [
-    {
-     "date": "2026-12-23",
-     "venue": "Hagerty Marketplace",
-     "price_usd": 31788,
-     "url": "https://www.hagerty.com/marketplace/ford/bronco",
-     "source": "hagerty.com",
-     "quote": "Sold for $31,788"
-    },
     {
      "date": "2026-11-01",
      "venue": "Bring a Trailer",
@@ -42,9 +34,19 @@
      "url": "https://bringatrailer.com/listing/1966-ford-bronco-296/",
      "source": "bringatrailer.com",
      "quote": "sold for $41,500"
+    },
+    {
+     "date": "2026-07-30",
+     "venue": "Bring a Trailer",
+     "price_usd": 215000,
+     "url": "https://bringatrailer.com/listing/1966-ford-bronco-292/",
+     "source": "bringatrailer.com",
+     "quote": "sold for $215,000"
     }
    ],
-   "dropped": [],
+   "dropped": [
+    "result [5] isn't one 1966 car's listing page"
+   ],
    "checked": "2026-12-24",
    "failed": false
   },
@@ -98,7 +100,7 @@
     }
    ],
    "dropped": [
-    "result [7] is a results or search page, not one car's listing"
+    "result [7] isn't one 1995 car's listing page"
    ],
    "checked": "2026-12-24",
    "failed": false

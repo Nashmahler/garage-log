@@ -206,4 +206,15 @@ def test_results_pages_and_duplicates_are_dropped():
                          for i, q in ((1, "Sold for USD $796,000"), (2, "sold for $796,000"), (3, "sold for $796,000"))]}
     kept, dropped = core.verify_sales(results, reading, TODAY)
     assert len(kept) == 1 and "listing/2006-ford-gt" in kept[0]["url"]
-    assert any("results or search page" in d for d in dropped) and any("duplicate" in d for d in dropped)
+    assert any("listing page" in d for d in dropped) and any("duplicate" in d for d in dropped)
+
+
+def test_link_must_name_the_cars_year():
+    results = [{"title": "Broncos", "url": "https://www.hagerty.com/marketplace/ford/bronco", "date": "2026-12-20",
+                "snippet": "1971 Ford Bronco. Sold for $31,788"}]
+    reading = {"sales": [{"result": 1, "price_usd": 31788, "date": "2026-12-20", "venue": "Hagerty", "quote": "Sold for $31,788"}]}
+    kept, dropped = core.verify_sales(results, reading, TODAY, 1966)
+    assert not kept and "listing page" in dropped[0]
+    results[0]["url"] = "https://bringatrailer.com/listing/1966-ford-bronco-310/"
+    kept, _ = core.verify_sales(results, reading, TODAY, 1966)
+    assert len(kept) == 1
