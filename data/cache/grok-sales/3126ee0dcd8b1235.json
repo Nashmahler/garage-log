@@ -1,0 +1,131 @@
+{
+ "created_at": 1798124747,
+ "completed_at": 1798124750,
+ "id": "58a51e39-2150-9d56-87bd-65355e6117dd",
+ "max_output_tokens": null,
+ "model": "grok-4.7",
+ "object": "response",
+ "output": [
+  {
+   "id": "rs_58a51e39-2150-9d56-87bd-65355e6117dd",
+   "summary": [
+    {
+     "text": "The search results show only one 2024 Mercedes-AMG G 63 listing. It was not sold. No completed sale with a stated price exists.",
+     "type": "summary_text"
+    }
+   ],
+   "type": "reasoning",
+   "status": "completed",
+   "encrypted_content": "umnR1RQgLa31zDjST+4p/Mu5ZW6aqY6T35tpdbPVfu+RtCM+MjhrJIR0quZNlULQrgHMi0BW+h/WpDawPhLU/a66Wp49lIX5YCHOAVHFvTIBACMLX2HpxMX0PrAmJSpFmMvrSsxgCojiNLBlKNazxH5hZQf0fOM9UzuBVnZDDORNe9gr07sCXJ3spOvqSWYGWiP/TpU6C2LCeEQWCP+GaZHyeRmW9Gsbx7Kuqntto4xkMiUQki6hIa+vmZdXamie7HNcTM2L0rBVOpZuNGvKekP5JzKdo1ra/nHd9Yy1e4HSAW0EuYis0jJ9nX4lhicmJgC95UuUDD03mkgX0imEQ8EPavTTaX/TL4Q8JL3acJFvJLrIOSI0+t2tSkRuo24b+N9VPhQKwThqXTXlSGoEAPRKuz1zbDcAQdAAhs8Keqo3AbultwyXk3mRl5tlHasXRBOy5Fggng9bx5U5ou8FAyuZyf8PTxmq9nhmR6rhCGL6KSD3wwzNV7ODexoXjXNPQxmszTUdV3ZJikSpLtTG/cvQLM7V/A3Ifk/RIdCyIrbAq2cDgc+gv2ODmoPw0RgE1b31RuCbjwarQC5qSkQ6d2E2o4Zrtaihj73hRqGjf+Ja7q1SwNKlG8nImC6xy3pfVDG+PtH3db8d7WFWz3U4J8c9e5eKD090fKluQVX8utXO0Py82/wmPTi+LMe/DX009NHw1NazPWE8R7iiWv9TNuV8J/trzdD+TgmtHarR5wY3TRcU5o+5pRzBl6FJaDcO8m0e+AGbcaGimqKdiU/QRGn35SwY2dMhoc1/zW/SnYZi+NtEA4Sy3PFtO+ankSW0XWCWPlysSKw8bNi29oeLk+BmqiozYV43Gai6YKYtMQFYIuCReZ4TL4wGh4hT+LZ1aaYjsZG3AQJUpJ7OQ2EfvNp9AbsNxCR3V1DHhV8lEi4W10vU/Oetwbsm5rTq2wLIbQCKMBNnvNRLjhRuXuXLGrA"
+  },
+  {
+   "content": [
+    {
+     "type": "output_text",
+     "text": "{\"sales\":[]}",
+     "logprobs": [],
+     "annotations": []
+    }
+   ],
+   "id": "msg_58a51e39-2150-9d56-87bd-65355e6117dd",
+   "role": "assistant",
+   "type": "message",
+   "status": "completed"
+  }
+ ],
+ "parallel_tool_calls": true,
+ "previous_response_id": null,
+ "reasoning": {
+  "effort": "high",
+  "summary": "detailed"
+ },
+ "temperature": 0.7,
+ "text": {
+  "format": {
+   "type": "json_schema",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "sales": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "result": {
+         "type": "integer",
+         "description": "number of the search result the sale came from"
+        },
+        "price_usd": {
+         "type": "integer"
+        },
+        "date": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "description": "YYYY-MM-DD sale date if the text gives one"
+        },
+        "venue": {
+         "type": "string"
+        },
+        "quote": {
+         "type": "string",
+         "description": "the exact words from that result that state the price"
+        }
+       },
+       "required": [
+        "result",
+        "price_usd",
+        "date",
+        "venue",
+        "quote"
+       ]
+      }
+     }
+    },
+    "required": [
+     "sales"
+    ]
+   }
+  }
+ },
+ "tool_choice": "auto",
+ "tools": [],
+ "top_p": 0.95,
+ "usage": {
+  "input_tokens": 2166,
+  "input_tokens_details": {
+   "cached_tokens": 1152
+  },
+  "output_tokens": 170,
+  "output_tokens_details": {
+   "reasoning_tokens": 166
+  },
+  "total_tokens": 2336,
+  "num_sources_used": 0,
+  "num_server_side_tools_used": 0,
+  "cost_in_usd_ticks": 36240000,
+  "context_details": {
+   "input_tokens": 2166,
+   "output_tokens": 177
+  }
+ },
+ "user": null,
+ "incomplete_details": null,
+ "status": "completed",
+ "store": true,
+ "metadata": {
+  "system_fingerprint": "fp_f434a5e7933eba9f"
+ },
+ "background": false,
+ "service_tier": "default",
+ "truncation": "disabled",
+ "top_logprobs": 0,
+ "presence_penalty": 0.0,
+ "frequency_penalty": 0.0,
+ "prompt_cache_key": null,
+ "max_tool_calls": null,
+ "safety_identifier": null,
+ "error": null,
+ "instructions": null
+}

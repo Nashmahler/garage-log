@@ -1,0 +1,131 @@
+{
+ "created_at": 1798124727,
+ "completed_at": 1798124746,
+ "id": "1c9e94c9-0a20-9859-b69e-cfb271be458f",
+ "max_output_tokens": null,
+ "model": "grok-4.7",
+ "object": "response",
+ "output": [
+  {
+   "id": "rs_1c9e94c9-0a20-9859-b69e-cfb271be458f",
+   "summary": [
+    {
+     "text": "I need to extract completed sales of the 2022 Porsche 911 GT3 with stated sold prices from the search results.\n\nThe first result is a 2022 Porsche 911 GT3 Touring sold for $246,100 on 11/23/26 at Hagerty Marketplace. The GT3 Touring is a variant of the base GT3 model.\n\nResult 2 is an upcoming auction listing with no sold price. It will be skipped.\n\nResult 3 is an active auction with bids but no completed sale. Only result 1 qualifies as a completed sale.",
+     "type": "summary_text"
+    }
+   ],
+   "type": "reasoning",
+   "status": "completed",
+   "encrypted_content": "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"
+  },
+  {
+   "content": [
+    {
+     "type": "output_text",
+     "text": "{\"sales\":[{\"result\":1,\"price_usd\":246100,\"date\":\"2026-11-23\",\"venue\":\"Hagerty Marketplace\",\"quote\":\"Sold for $246,100 on 11/23/26\"}]}",
+     "logprobs": [],
+     "annotations": []
+    }
+   ],
+   "id": "msg_1c9e94c9-0a20-9859-b69e-cfb271be458f",
+   "role": "assistant",
+   "type": "message",
+   "status": "completed"
+  }
+ ],
+ "parallel_tool_calls": true,
+ "previous_response_id": null,
+ "reasoning": {
+  "effort": "high",
+  "summary": "detailed"
+ },
+ "temperature": 0.7,
+ "text": {
+  "format": {
+   "type": "json_schema",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "sales": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "result": {
+         "type": "integer",
+         "description": "number of the search result the sale came from"
+        },
+        "price_usd": {
+         "type": "integer"
+        },
+        "date": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "description": "YYYY-MM-DD sale date if the text gives one"
+        },
+        "venue": {
+         "type": "string"
+        },
+        "quote": {
+         "type": "string",
+         "description": "the exact words from that result that state the price"
+        }
+       },
+       "required": [
+        "result",
+        "price_usd",
+        "date",
+        "venue",
+        "quote"
+       ]
+      }
+     }
+    },
+    "required": [
+     "sales"
+    ]
+   }
+  }
+ },
+ "tool_choice": "auto",
+ "tools": [],
+ "top_p": 0.95,
+ "usage": {
+  "input_tokens": 2716,
+  "input_tokens_details": {
+   "cached_tokens": 1152
+  },
+  "output_tokens": 1276,
+  "output_tokens_details": {
+   "reasoning_tokens": 1226
+  },
+  "total_tokens": 3992,
+  "num_sources_used": 0,
+  "num_server_side_tools_used": 0,
+  "cost_in_usd_ticks": 113600000,
+  "context_details": {
+   "input_tokens": 2716,
+   "output_tokens": 1283
+  }
+ },
+ "user": null,
+ "incomplete_details": null,
+ "status": "completed",
+ "store": true,
+ "metadata": {
+  "system_fingerprint": "fp_f434a5e7933eba9f"
+ },
+ "background": false,
+ "service_tier": "default",
+ "truncation": "disabled",
+ "top_logprobs": 0,
+ "presence_penalty": 0.0,
+ "frequency_penalty": 0.0,
+ "prompt_cache_key": null,
+ "max_tool_calls": null,
+ "safety_identifier": null,
+ "error": null,
+ "instructions": null
+}

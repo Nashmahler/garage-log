@@ -1,0 +1,131 @@
+{
+ "created_at": 1798124723,
+ "completed_at": 1798124726,
+ "id": "bdf450d3-309b-9f43-a353-e027d365515c",
+ "max_output_tokens": null,
+ "model": "grok-4.7",
+ "object": "response",
+ "output": [
+  {
+   "id": "rs_bdf450d3-309b-9f43-a353-e027d365515c",
+   "summary": [
+    {
+     "text": "The user wants completed sales of a 2021 Ferrari 812 Superfast with stated sold prices.\n\nNone of the search results match the exact 2021 Ferrari 812 Superfast. The only completed sale is a 2021 Ferrari 812 GTS, which differs by model type.",
+     "type": "summary_text"
+    }
+   ],
+   "type": "reasoning",
+   "status": "completed",
+   "encrypted_content": "VvLJJDKAKPkfecURSQIWHPHGwLvYOchpildGMnnrO3PoSsU3dVSOORPdhLxw1qBZ2sWFsKu6lF2TeNzLQOoDqfF+cgeSFoEuoRnQfPmOo5YVOktDXRjd96YN/O0YHci/KtCBjRqsQDJBIxA9SDU+2FmkiXAsPhJ+fZ1lwm2wb+eQJR3bFSGWbcNMSYAXfruF1mbYm4EwAg3AA7WJ4tv2klTMOP5+BrBN/NPzN5GTfZPxQQ2EKxHlsMPEww7y/gfPuQf1BTp6CLUN9EbUjljoVa//ESgGa/4s5zNWCn+3G6+2thr18ujQTF9QVLI7HWGiBvv4aLhG4o5ISfgvtoGpYBZN/aeaMRhf0Ikdc9cPEpLfaaBWzDhfDTPuF++A4XOLSFP5Civ+o97v5kuslS1cUWloYTxwj4qR+x+6CtMNe8whgNkIXumvPeqPEFRtST1AZJvo6XM9+YJppNnQClaytsh8CTCQGFuo09rNJLKEcQhZK110n37ELQgdRj++DehQwwlA/nZiLoNBnB5pVnlpHpLwkG7ADmBkQ5s1NNbRH4cMmnRQ++GJxRs7uHsQH4ed74Cbr2Z8m56HyVEYz1ZKk/+EtyWvEYP/fQCsnL9rYgOAWKyw7U5l7KCS6Kf2cfVyveDYK1E/3QMbidw/DOKvebHeta6vPX+VLJXYQiGFtjNmRagLanQO+cghB6Lh5th3ykEKBh6+pnFCkEkIceL+EdoQbKZYY9UJmMbj12eJMB80ATQ1C4MOdCmmyCE3n4mw7P3cFKl6Hdl+5U7pINePtzOVdzumNuGlnKIroSsneGpbrNcPwwc3tJ2WIHpMeb3kD796d8VK1lJnmxoGami/B2uvqgiEMrJQiVaRGVAUwWfdFSFcFCBY8Ks28tZO86GOQs2uv/Mo/0dKDXWUG6Qc1QYrS+t3JLUW8a/yQ86NJq/l60qycKiZqGPwDliltx5irrP0giWHeyLp+hjb/3SiTqYSgHalBCfMsGvJQj3LDo6+s4YNggVsoh8ACj9jtGSMsOnb8+YLxaos4+NMNc5y70KKXyqG+06ZCcKI28h4ROoPWUUJbkM1Zbl15PTa2dzrv8IV1XAPlkcqPUn6HrmfQlFgh4i1bk1H1Zt1HJjoPNKxwep4UlmIgehchhYyfRDw1UwqBYPda7fSf4d+2TffO4zhSWyMTLVu4bgrXs5KzI30pKsdBqfrbmDZwNLNjXUgYhLMaNb8M39ntKbCZMOBUL0"
+  },
+  {
+   "content": [
+    {
+     "type": "output_text",
+     "text": "{\"sales\":[]}",
+     "logprobs": [],
+     "annotations": []
+    }
+   ],
+   "id": "msg_bdf450d3-309b-9f43-a353-e027d365515c",
+   "role": "assistant",
+   "type": "message",
+   "status": "completed"
+  }
+ ],
+ "parallel_tool_calls": true,
+ "previous_response_id": null,
+ "reasoning": {
+  "effort": "high",
+  "summary": "detailed"
+ },
+ "temperature": 0.7,
+ "text": {
+  "format": {
+   "type": "json_schema",
+   "schema": {
+    "type": "object",
+    "properties": {
+     "sales": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "result": {
+         "type": "integer",
+         "description": "number of the search result the sale came from"
+        },
+        "price_usd": {
+         "type": "integer"
+        },
+        "date": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "description": "YYYY-MM-DD sale date if the text gives one"
+        },
+        "venue": {
+         "type": "string"
+        },
+        "quote": {
+         "type": "string",
+         "description": "the exact words from that result that state the price"
+        }
+       },
+       "required": [
+        "result",
+        "price_usd",
+        "date",
+        "venue",
+        "quote"
+       ]
+      }
+     }
+    },
+    "required": [
+     "sales"
+    ]
+   }
+  }
+ },
+ "tool_choice": "auto",
+ "tools": [],
+ "top_p": 0.95,
+ "usage": {
+  "input_tokens": 2592,
+  "input_tokens_details": {
+   "cached_tokens": 1152
+  },
+  "output_tokens": 232,
+  "output_tokens_details": {
+   "reasoning_tokens": 228
+  },
+  "total_tokens": 2824,
+  "num_sources_used": 0,
+  "num_server_side_tools_used": 0,
+  "cost_in_usd_ticks": 48480000,
+  "context_details": {
+   "input_tokens": 2592,
+   "output_tokens": 239
+  }
+ },
+ "user": null,
+ "incomplete_details": null,
+ "status": "completed",
+ "store": true,
+ "metadata": {
+  "system_fingerprint": "fp_f434a5e7933eba9f"
+ },
+ "background": false,
+ "service_tier": "default",
+ "truncation": "disabled",
+ "top_logprobs": 0,
+ "presence_penalty": 0.0,
+ "frequency_penalty": 0.0,
+ "prompt_cache_key": null,
+ "max_tool_calls": null,
+ "safety_identifier": null,
+ "error": null,
+ "instructions": null
+}
